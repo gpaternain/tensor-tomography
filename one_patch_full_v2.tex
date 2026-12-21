@@ -1,0 +1,2230 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{a4paper,margin=1in}
+\usepackage{mathrsfs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{localtheorem}{Theorem}
+\renewcommand{\thelocaltheorem}{\Alph{localtheorem}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\dd}{\,d}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\usepackage{microtype}
+\hypersetup{pdfauthor={},pdfsubject={Geodesic ray transforms of symmetric tensors}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+
+\hypersetup{pdftitle={Tensor tomography on simple manifolds in arbitrary dimension and rank}}
+\title[Tensor tomography on simple manifolds]{Tensor tomography on simple manifolds\\ in arbitrary dimension and rank}
+\thanks{Revised research manuscript for review.}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We present a proof of solenoidal injectivity for the geodesic ray
+transform of smooth symmetric tensors of all ranks on compact
+simple Riemannian manifolds of dimension at least two. For positive rank the problem is to
+represent the solution of a transport equation on the unit sphere
+bundle by a tensor of one lower rank. We call a point regular if
+such a representation holds in a neighborhood of that point.
+If regularity fails anywhere, an exterior ball in the space of
+geodesics and the absence of conjugate points single out a geodesic
+whose lift has exactly one nonregular point. A weighted estimate
+on a short segment gives angular analyticity near this point.
+A contour transform removes the tensor part of the solution. We
+control its growth by combining a transport commutator with the
+transverse Cauchy--Riemann equations. Fourier inversion and uniqueness
+for a real transport equation then give regularity at the point.
+The argument requires no convex foliation. The companion Lean
+formalization proves the two local theorems separately in local
+Riemannian coordinates for every rank and dimension $n\ge2$.
+It also proves the global result in ball coordinates for $n\ge3$.
+\end{abstract}
+
+\maketitle
+
+\section{The problem and two local results}\label{sec:strategy}
+
+Let $(M,g)$ be a compact connected simple Riemannian manifold of dimension
+$n\ge2$. We assume smoothness up to the boundary. Simplicity means
+that the boundary is strictly convex, the geodesic flow is nontrapping
+and no geodesic segment in $M$ has conjugate points, including at
+its endpoints. Write $\pi\colon SM\to M$ for the unit sphere bundle,
+$\varphi_t$ for the geodesic flow and $X$ for its generator.
+Following \cite[\S\S6.3--6.4]{GIP}, we associate to
+$f\in C^\infty(S^m(T^*M))$ the smooth function
+\[
+  \ell_m f(x,v)=f_x(v,\ldots,v),\qquad (x,v)\in SM ,
+\]
+with $\ell_0 f=f\circ\pi$. With the inward unit normal $\nu$ let
+$\partial_\pm SM=\{(x,v)\in\partial SM:\pm\langle v,\nu(x)\rangle_g
+\ge0\}$ and $\partial_0SM=\partial_+SM\cap\partial_-SM$.
+The geodesic ray transform of $f$ is
+\[
+ I_m f(x,v)=I(\ell_m f)(x,v)
+   =\int_0^{\tau(x,v)} \ell_m f(\varphi_t(x,v))\,dt,
+       \qquad (x,v)\in\partial_+SM,
+\]
+where $\tau$ is the forward exit time. The inner derivative $d^s$
+is the covariant derivative followed by symmetrization by averaging.
+The divergence $\delta^s$ is its formal
+adjoint. A tensor is solenoidal if $\delta^s f=0$.
+
+\begin{theorem}\label{thm:result}
+Let $(M,g)$ be as above. For every integer $m\ge1$ and every smooth
+symmetric $m$-tensor $f$,
+\[
+ I_m f=0 \quad\Longleftrightarrow\quad
+ f=d^sa\quad\text{for some }a\in C^\infty(S^{m-1}(T^*M))
+                 \text{ with }a|_{\partial M}=0 .
+\]
+In particular, if $I_m f=0$ and $\delta^s f=0$, then $f=0$.
+For a smooth function $f$, $I_0 f=0$ implies $f=0$.
+\end{theorem}
+
+The boundary condition means that $a$ vanishes as a tensor at each
+boundary point. Corollary~\ref{cor:l2} gives the $L^2$ version.
+Section~\ref{sec:formal} specifies the statements checked in Lean
+and the passage from a simple manifold to a ball chart.
+
+For surfaces the conclusion is due to Paternain, Salo and Uhlmann \cite{PSU}. In
+higher dimensions Stefanov and Uhlmann \cite[Theorem~2]{SU} proved
+solenoidal injectivity for rank two on an open dense set of simple
+$C^k$ metrics for $k$ sufficiently large. Stefanov, Uhlmann and Vasy \cite{SUV} established local
+inversion for ranks one and two near a strictly convex boundary point
+in dimension at least three, with a global consequence under a
+convex foliation hypothesis.
+
+\subsection*{The transport equation on the sphere bundle}
+Suppose $I_m f=0$. By \cite[Proposition~4.2.4]{GIP} there is a smooth
+solution of
+\[
+              Xu=\ell_m f\quad\text{in }SM,\qquad
+              u|_{\partial SM}=0 .
+\]
+This is $u=-u^{\ell_m f}$ in the notation of \cite{GIP}. For $m\ge1$,
+\cite[Lemma~6.3.2]{GIP} gives $X\ell_{m-1}a=\ell_m(d^sa)$.
+Integration along a chord proves the reverse implication of
+Theorem~\ref{thm:result}. Conversely, if $u=\ell_{m-1}a$, fibrewise
+injectivity gives $f=d^sa$ and $a|_{\partial M}=0$.
+Thus we seek a tensor representation of $u$ for $m\ge1$ and
+vanishing of $u$ for $m=0$ \cite{GIP,PS}.
+
+\subsection*{Regular points}
+For $m\ge1$ we call $(p,v_0)\in SM$ \emph{regular for $u$} if there
+are a neighborhood $U$ of $p$ in $M$, an angular neighborhood $A$
+of $v_0$ in a local trivialization $SM|_U\simeq U\times S^{n-1}$ and
+a smooth symmetric covariant $(m-1)$-tensor $a$ on $U$ such that
+\[
+                u(x,v)=\ell_{m-1}a(x,v)
+                      \qquad\text{on }U\times A.
+\]
+For $m=0$ regularity means that $u$ vanishes near $(p,v_0)$.
+The definition is local on $SM$ and is independent of the chosen
+trivialization.
+
+Write $\Sigma(u)$ for the set of nonregular points. For $m\ge1$
+the homogeneous extension to $TM\setminus 0$ gives the description
+\[
+ \Sigma(u)=SM\cap\supp(\partial_v^m\widetilde u),\qquad
+ \widetilde u(x,v)=|v|_g^{m-1}u(x,v/|v|_g).
+\]
+Here $\partial_v$ denotes ordinary differentiation in $T_xM$.
+A tensor representation makes $\widetilde u$ polynomial on the
+corresponding cone. Conversely, where $\partial_v^m\widetilde u=0$
+on a product patch with connected velocity set,
+$a=\partial_v^{m-1}\widetilde u/(m-1)!$ is independent of $v$ and
+smooth in $x$. Differentiating
+$\widetilde u(x,tv)=t^{m-1}\widetilde u(x,v)$ at $t=1$ to order $m-1$
+gives $u=\ell_{m-1}a$ on unit vectors there.
+
+An open set of directions determines a symmetric tensor uniquely.
+Indeed, its diagonal polynomial is determined on an open cone by
+homogeneity, hence everywhere, and polarization recovers the tensor.
+If every point is regular, cover $S_pM$ by finitely many angular
+patches in one trivialization and restrict to a common base
+neighborhood. The local tensors agree on overlaps by uniqueness.
+Connectedness of $S_pM$ then gives a single tensor on this neighborhood.
+The same uniqueness glues these tensors as $p$ varies.
+
+\subsection*{Two local results}
+Here $M$ may be any smooth Riemannian manifold of dimension $n\ge2$.
+Let $u$ be smooth and real with $Xu=\ell_m f$ near
+$(p,v_0)\in S(M^{\rm int})$ for a smooth symmetric $m$-tensor $f$.
+Fix real analytic coordinates on the model sphere in a smooth
+orthonormal frame. Call $u$ \emph{angularly analytic}
+near $(p,v_0)$ if it extends to a jointly smooth function on $U\times D$,
+holomorphic in the angular variables on a fixed complex ball
+$D\subset\C^{n-1}$ centered at the coordinates of $v_0$.
+This is independent of the choices. Changes of frame act by orthogonal
+maps depending smoothly on $x$, and their expressions in analytic
+coordinates extend holomorphically on a smaller common ball.
+
+\begin{localtheorem}[Angular analyticity]\label{thm:angular}
+If $\varphi_t(p,v_0)$ is regular for $0<|t|<\varepsilon$ for some
+$\varepsilon>0$, then $u$ is angularly analytic near $(p,v_0)$.
+\end{localtheorem}
+
+The same ball works for all base derivatives. We next ask when
+the extension comes from a tensor.
+
+\begin{localtheorem}[Continuation from one side]\label{thm:onepatch}
+Suppose $u$ has the extension above on $U\times D$. Let $A$ be the
+angular patch corresponding to $D\cap\R^{n-1}$, and let $s\colon U\to\R$
+be smooth with
+\[
+                 s(p)=0,\qquad ds_p\ne0,\qquad ds_p(v_0)=0 .
+\]
+If for every $x\in U$ with $s(x)<0$ there is a direction $v\in A$
+such that $(x,v)$ is regular, then $(p,v_0)$ is regular.
+\end{localtheorem}
+
+Theorem~\ref{thm:onepatch} admits a useful strengthening. Let $A$ be
+a connected open angular patch containing $v_0$. Assume that
+$u(x,\cdot)$ is real analytic on $A$ for every $x$ near $p$.
+We need the jointly smooth holomorphic extension only near $(p,v_0)$.
+For $m\ge1$ and each nearby $x$ with $s(x)<0$, it suffices that
+$u(x,\cdot)$ agree with the restriction of a symmetric $(m-1)$-tensor
+at $x$ on some nonempty open subset of $A$. For $m=0$ we require
+vanishing on such a subset.
+
+Indeed, for each such $x$ the identity theorem gives equality on all
+of $A$. We can now shrink the angular patch about $v_0$ even if the
+original open subsets miss the smaller patch. The contour in
+Section~\ref{sec:contour} removes the tensor directly, so we need
+no regularity in $x$ of these one-sided tensors. We impose no
+condition on the second fundamental form of $\{s=0\}$.
+
+\subsection*{Structure of the proof}
+Section~\ref{sec:rs-contact} derives Theorem~\ref{thm:result} from
+the two local statements. The geometry supplies both a punctured
+regular chord and a regular direction on one side of a tangent
+hypersurface. Theorem~\ref{thm:angular} supplies a fixed angular patch on which
+analyticity propagates the tensor identity in each fibre.
+Theorem~\ref{thm:onepatch} propagates it across the hypersurface.
+Absence of conjugate points enters when we show that the first
+and last nonregular times coincide.
+
+Section~\ref{sec:arc-isolated} proves Theorem~\ref{thm:angular}.
+Its Fourier variable is dual to the slopes near the marked direction.
+The multiplier is a rational function raised to a large power.
+A cancellation of fixed order handles polynomial data, and a binomial
+expansion of the inverse gives approximants of bounded frequency.
+Lemma~\ref{lem:joint-slope} promotes an $L^2$-valued holomorphic
+extension to joint smoothness. Sections~\ref{sec:contour}--\ref{sec:final}
+prove Theorem~\ref{thm:onepatch}. Here we put the marked direction at
+infinity in a different slope chart. We have to show that a contour
+transform, a priori of exponential type, has polynomial growth on
+the real axis. The decisive estimate is \eqref{eq:finitecell} on
+one rescaled box. Its proof uses a single scalar test against all
+transverse Cauchy--Riemann equations.
+
+The set $\Sigma(u)$ records a failure of local representation in
+position and direction, much as a wavefront set records a failure
+of regularity. Here the directions are velocities. The covector
+used below arises at first contact in the space of geodesics.
+The local proofs use Fourier multipliers and commutators directly,
+without the calculus of Fourier integral operators.
+
+\section{An exterior ball in the space of geodesics}\label{sec:rs-contact}
+
+\subsection*{Boundary normalization}
+Take $f$ real, since we may work separately with its real and
+imaginary parts. Let $u$ be the smooth solution from
+Section~\ref{sec:strategy}. Choose a slightly larger simple manifold
+$M_1$ with $M\subset M_1^{\rm int}$ by
+\cite[Proposition~3.8.7]{GIP}. To use the space of geodesics of $M_1$
+we first remove a tensor from $u$ so that the remainder extends
+smoothly by zero.
+
+For $m\ge1$ let $\Pi$ be the fibrewise orthogonal projection onto
+the range of $\ell_{m-1}$. In terms of the spaces $\Theta_k$ of
+smooth spherical harmonics of degree $k$ on the fibres, this range is
+\[
+              \bigoplus_{j=0}^{\lfloor(m-1)/2\rfloor}
+                                  \Theta_{m-1-2j}
+\]
+by \cite[Proposition~6.6.6]{GIP}. It includes all traces. For example,
+when $m=3$ we must project onto both the second and the zeroth
+harmonics. In an orthonormal frame the projection acts by the same
+finite rank operator on each model sphere. In particular it preserves
+smoothness. Write
+\[
+ \Pi u=\ell_{m-1}a_0,\qquad F=f-d^s a_0,\qquad w=u-\Pi u .
+\]
+Then $a_0$ is smooth and vanishes on $\partial M$. For $m=0$ put
+$\Pi=0$, $F=f$ and $w=u$. In all cases
+\[
+        Xw=\ell_m F,\qquad w|_{\partial SM}=0,\qquad \Pi w=0 .
+\]
+The regular points of $w$ and $u$ coincide in $SM$.
+
+For $m\ge1$ one can also construct the projection by interpolation.
+Fix an orthonormal frame and let $\mathcal H$ be the range of
+$\ell_{m-1}$ on the model sphere. Evaluations on any nonempty open
+patch separate the elements of $\mathcal H$ by polynomial uniqueness. Choose
+a basis of $\mathcal H^*$ from these evaluations. Interpolating a
+function at the selected directions gives a projection onto the
+same range. It fixes every element of that range and commutes with
+base derivatives in the chosen frame. These two properties suffice
+in the next proof. The ball formulation uses such a projection
+in a global frame.
+
+\begin{lemma}\label{lem:flat-boundary}
+All base derivatives of $w$ and $F$ vanish at the boundary.
+Their zero extensions to $SM_1$ and $M_1$, respectively, are smooth
+and satisfy $Xw=\ell_m F$.
+\end{lemma}
+\begin{proof}
+Take boundary coordinates $(r,y)$ with $r$ the inward distance and
+use a smooth orthonormal frame to trivialize $SM$. Assume the normal
+derivatives of $w$ through order $j$ vanish identically at $r=0$.
+This holds for $j=0$. Differentiating the equation $j$ times there yields
+\[
+             dr(v)\,\partial_r^{j+1}w=Q_y(v)
+                         \qquad (v\in S_{(0,y)}M),
+\]
+where $Q_y$ is a homogeneous polynomial of degree $m$ in the frame
+components of $v$. Indeed, the coefficient of $\partial_r$ in $X$ is
+$dr(v)$, and the terms involving lower normal derivatives of $w$
+vanish along with their tangential and angular derivatives. The right
+side is the derivative of $\ell_m F$ at fixed frame components.
+
+The polynomial $Q_y$ vanishes on the unit sphere in $\ker dr$, hence
+on that hyperplane by homogeneity. For $m\ge1$ it is divisible by the
+linear form $dr$. Thus $\partial_r^{j+1}w$ belongs to the range of $\Pi$
+by continuity in $v$. Since $\Pi$ commutes with $\partial_r$ in this
+frame and $\Pi w=0$, the derivative vanishes. For $m=0$ the constant
+$Q_y$ is zero, giving the same conclusion by continuity from $dr(v)\ne0$.
+This proves the induction. All mixed derivatives vanish as well.
+The equation and fibrewise injectivity of $\ell_m$ give the same
+conclusion for $F$. The assertions about extension follow.
+\end{proof}
+
+\subsection*{The compact set}
+Keep the notation $w,F$ for these extensions. Thus
+\begin{equation}\label{eq:rs-transport}
+ w\in C^\infty(SM_1),\qquad Xw=\ell_m F,\qquad
+ w=0\quad\text{over } M_1\setminus M .
+\end{equation}
+The following observation will let us move from a small angular patch
+to a full fibre in the transport equation. If $m\ge1$ and
+$w=\ell_{m-1}a$ on $U\times A$, applying $X$ gives
+$\ell_m F=\ell_m(d^sa)$ there. Hence $F=d^sa$ on $U$ by uniqueness
+in the fibre. It follows that
+\[
+          X(w-\ell_{m-1}a)=0 \quad\text{on }SM_1|_U
+\]
+in \emph{all} directions, even those outside $A$. If $m=0$, local
+vanishing similarly gives $F=0$ on $U$ and $Xw=0$ over it.
+
+Let $\Sigma=\Sigma(w)$ be the nonregular set of the extended
+function in $SM_1$.
+By definition regularity is open, so $\Sigma$ is closed. It is
+contained in $SM$, hence compact in $S(M_1^{\rm int})$.
+Identify the space $\cG$ of oriented maximal geodesics of $M_1$
+meeting its interior with $\partial_+SM_1\setminus\partial_0SM_1$
+by their incoming unit vectors. Define
+\[
+ \kappa\colon S(M_1^{\rm int})\longrightarrow\cG,\qquad
+ \kappa(x,v)=\text{the oriented geodesic through }(x,v).
+\]
+Exits are transverse by strict convexity. The implicit function
+theorem gives smooth entry times, and the entry vector together
+with time since entry gives local coordinates, with inverse given
+by the flow. Thus $\kappa$ is a smooth submersion with
+$\ker d\kappa=\R X$. The image $\cA=\kappa(\Sigma)$ is compact.
+Thus $\cA$ records the geodesics along whose lifts the solution
+fails somewhere to have a local tensor representation. The use of a
+family of geodesics is related to the support theorems in
+\cite{KS,MST}.
+
+\subsection*{First contact}
+The space $\cG$ is an open $(n-1)$-ball bundle over $\partial M_1$.
+It is connected and noncompact since $M_1$ is simple and $n\ge2$
+\cite[Proposition~3.8.5]{GIP}. If $\cA$ is nonempty it has a boundary
+point. Take a coordinate chart $\chi$ about that point and choose
+$c$ just outside the image of $\cA$ in the chart. Expand the Euclidean
+ball about $c$ to the first radius $r$ at which its closure meets
+that image. By choosing $c$ sufficiently close to the boundary point,
+we keep the entire closed ball in the chart. Compactness there
+ensures that the contact is attained, say at $\chi(\gamma)$. Set
+\[
+       B=\{\gamma':|\chi(\gamma')-c|<r\},\qquad
+       \beta(\gamma')=r^2-|\chi(\gamma')-c|^2 .
+\]
+Here $\beta$ is a defining function for the boundary of the exterior
+ball $B\subset\cG$ and is positive in $B$. No regularity of
+$\partial\cA$ is required.
+
+\begin{theorem}[An isolated contact]\label{thm:rs-contact}
+Suppose $\Sigma\ne\varnothing$ and choose any such ball and contact
+geodesic $\gamma$. At exactly one time $t_0$ the lift of $\gamma$
+belongs to $\Sigma$. Write $(p,v_0)=(\gamma(t_0),\dot\gamma(t_0))$.
+For each smooth unit vector field $V$ near $p$ with $V(p)=v_0$,
+there is a smooth real function $s$ near $p$ such that
+\begin{equation}\label{eq:rs-contact}
+ s(p)=0,\qquad ds_p\ne0,\qquad ds_p(v_0)=0,\qquad
+ s(x)<0\ \Longrightarrow\ (x,V(x))\text{ is regular for }w .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{The first and last nonregular times.}
+Put $\lambda=d\beta_\gamma\ne0$ and $\psi=\beta\circ\kappa$ on the
+preimage of the chart. Then
+\[
+ \zeta_t=(\gamma(t),\dot\gamma(t)),\qquad
+ E_t=d\kappa_{\zeta_t}(\ker d\pi_{\zeta_t})\subset T_\gamma\cG,
+ \qquad \pi\colon SM_1\to M_1
+\]
+describe the lifted geodesic and the images of its vertical spaces.
+We have $\psi(\zeta_t)=0$ and $d\psi_{\zeta_t}\ne0$ in the interior
+of the chord. All points where $\psi>0$ are regular since
+$B\cap\cA=\varnothing$.
+
+The set of times for which $\zeta_t\in\Sigma$ is a nonempty compact
+subset of the interior of the parameter interval. Let $t$ be its
+minimum or maximum. We claim that
+\[
+                              \lambda|_{E_t}=0 .
+\]
+Otherwise $d\psi_{\zeta_t}$ is positive on some vertical vector,
+after a change of sign if necessary. Choose a local product chart
+with angular coordinates $\theta$ and write
+$\zeta_\tau=(x_\tau,\theta_\tau)$. Let $d$ be the angular coordinate
+vector of this vertical vector. For all $\tau$ close enough to $t$,
+\[
+   \psi(x_\tau,\theta_\tau+rd)>0\qquad (0<r\le r_0)
+\]
+with some fixed $r_0>0$. Indeed, the starting value is zero and the
+$r$-derivative stays positive by continuity.
+
+For $m\ge1$, write $w=\ell_{m-1}a$ on a product neighborhood of the
+far end $(x_t,\theta_t+r_0d)$. The same neighborhood contains the far
+ends for nearby $\tau$. The observation following \eqref{eq:rs-transport}
+gives $X(w-\ell_{m-1}a)=0$ in every direction over this base neighborhood.
+
+Take $\tau$ just before the first nonregular time if $t$ is the
+minimum, or just after the last if it is the maximum. The entire
+closed angular segment from $\zeta_\tau$ to $(x_\tau,\theta_\tau+r_0d)$
+is regular. Cover it by a finite chain of overlapping product
+neighborhoods. On every overlap, uniqueness on open sets of
+directions identifies the two representing tensors over a neighborhood
+of $x_\tau$. Following the chain back from its far end gives
+$w=\ell_{m-1}a$ near $\zeta_\tau$. Flow this equality for time
+$t-\tau$. By taking $\tau$ close to $t$ and shrinking the neighborhood
+of $\zeta_\tau$, the intervening trajectories stay over the base
+neighborhood of $a$. Invariance gives $w=\ell_{m-1}a$ near $\zeta_t$,
+a contradiction. For $m=0$ use $w=0$ at the far end, hence $F=0$
+on the same base neighborhood, and transport the local vanishing
+at $\zeta_\tau$ in exactly this way.
+
+\emph{Where absence of conjugate points enters.}
+A variation through unit-speed geodesics gives a Jacobi field
+$J$ with $\langle D_tJ,\dot\gamma\rangle=0$. Its tangential component
+is therefore a constant multiple of $\dot\gamma$. Quotienting by
+time shifts identifies $T_\gamma\cG$ with the normal Jacobi fields
+along $\gamma$. Indeed, prescribing the normal initial data
+$(J(t),D_tJ(t))$ is equivalent to prescribing a variation of the
+point and direction in $SM_1$ modulo $X$ by \cite[(3.7.3)]{GIP}.
+Under this identification, varying the direction at the fixed
+point $\gamma(t)$ gives precisely
+\[
+               E_t=\{J:J(t)=0\},\qquad \dim E_t=n-1 .
+\]
+If $t\ne t'$, absence of conjugate points in $M_1$ gives
+$E_t\cap E_{t'}=\{0\}$. Thus
+\[
+                         E_t\oplus E_{t'}=T_\gamma\cG .
+\]
+The nonzero covector $\lambda$ cannot annihilate both spaces.
+Consequently the first and last nonregular times coincide.
+
+\emph{The hypersurface in the base.}
+At the unique nonregular point $(p,v_0)$ on the lift, $d\psi$ kills
+$\ker d\pi$. Thus $d\psi_{(p,v_0)}=\pi^*\xi$ for some
+$0\ne\xi\in T_p^*M_1$. Since $X\psi=0$, we have $\xi(v_0)=0$.
+Given $V$ as in the statement, put
+\[
+                   s(x)=-\beta(\kappa(x,V(x))).
+\]
+The map $x\mapsto(x,V(x))$ is a section of $\pi$, so $s(p)=0$
+and $ds_p=-\xi$. When $s(x)<0$ the geodesic through $(x,V(x))$
+lies in $B$. This proves \eqref{eq:rs-contact}.
+\end{proof}
+
+\subsection*{The global deduction}
+\begin{proof}[Proof of Theorem~\ref{thm:result} from the two local results]
+If $\Sigma$ is nonempty, choose $(p,v_0)$ as in
+Theorem~\ref{thm:rs-contact}. Every other point on the lifted geodesic
+is regular. Thus Theorem~\ref{thm:angular} applied to $w$ gives
+angular analyticity on a product neighborhood $U\times A$ with
+$A$ connected. Choose a smooth unit field $V$ through $v_0$ and take
+$s$ from \eqref{eq:rs-contact}. Shrinking $U$ ensures that $V(x)$ lies
+in the angular patch for all $x\in U$. For $s(x)<0$ the point
+$(x,V(x))$ is regular. Theorem~\ref{thm:onepatch} then gives
+regularity at $(p,v_0)$, a contradiction.
+
+Thus $\Sigma$ is empty. If $m=0$, regularity gives $u=w=0$ and
+hence $f=0$. For $m\ge1$ the local tensors glue as in
+Section~\ref{sec:strategy}, so $w=\Pi w=0$ on $SM$.
+Then $u=\ell_{m-1}a_0$ gives $f=d^sa_0$ and $a_0|_{\partial M}=0$.
+If $\delta^s f=0$, integration by parts gives
+$\|f\|^2=(f,d^sa_0)=(\delta^s f,a_0)=0$.
+\end{proof}
+
+\subsection*{A second proof of scalar injectivity}
+The positive ranks alone imply the scalar assertion. This short
+deduction is useful in the formal proof, which treats the degree
+of the primitive as a nonnegative integer.
+
+Suppose $I_0 f=0$. Since $\ell_2(fg)=\ell_0 f$ on $SM$, rank two
+gives a one-form $a$ with $a|_{\partial M}=0$ and $d^sa=fg$.
+Consequently
+\[
+ X\ell_1 a=\ell_0 f,\qquad
+ X\big((\ell_1a)^2\big)=\ell_1(2fa).
+\]
+Integrating the second identity gives $I_1(2fa)=0$. By rank one
+there is a smooth function $b$ vanishing on $\partial M$ with
+$db=2fa$. Now $(\ell_1 a)^2-\ell_0 b$ is invariant and vanishes
+on $\partial SM$. Every geodesic reaches the boundary, so
+\[
+                   a_x(v)^2=b(x)\qquad(v\in S_xM).
+\]
+Since $n\ge2$, the kernel of $a_x$ contains a unit vector.
+Thus $b(x)=0$ and then $a_x=0$ for every $x$. It follows that $f=0$.
+
+\section{Angular analyticity on a short segment}\label{sec:arc-isolated}
+
+The use of weights in velocity frequency is related to the Carleman
+estimates of Paternain and Salo \cite{PS}. Here the estimate is local
+in velocity and uses the free shear after rescaling the base.
+Put $\nu=n-1$. Two regular patches on the lifted geodesic will
+serve as the ends of a short tube. The source and the values at
+both ends are polynomial in the slopes. We construct a multiplier
+which suppresses these inputs exponentially, and use the shear
+of the free flow to prove the same suppression in the middle.
+
+\subsection*{Slope coordinates on the unit sphere bundle}
+We derive a coordinate form of the equation that we will use twice.
+Let $(x^0,x')$ be local coordinates on the base and restrict to
+unit vectors $v$ with $v^0>0$. Here and below $v^i=dx^i(v)$.
+The map $q=v'/v^0$ parametrizes this open hemisphere by $\R^\nu$.
+Its inverse and a weighted expression for $u$ are
+\[
+ \begin{split}
+ D_x(q)&=\partial_{x^0}+q\cdot\partial_{x'},\qquad
+ v_x(q)=D_x(q)/|D_x(q)|_g\in S_xM,\\
+ W(x,q)&=|D_x(q)|_g^{m-1}u(x,v_x(q)).
+ \end{split}
+\]
+Since $v=v^0D_x(q)$ and $v^0=1/|D_x(q)|_g$, we recover the
+original function on $SM$ by $u(x,v)=(v^0)^{m-1}W(x,q)$.
+
+For $m\ge1$, on an open angular patch $u=\ell_{m-1}a$ precisely
+when $W$ is a polynomial in $q$ of degree at most $m-1$ with smooth
+base coefficients.
+In one direction the normalization of $D_x(q)$ cancels against the
+weight. In the other direction, multiplying each term $q^\alpha$
+by $(v^0)^{m-1}$ after substitution gives the homogeneous monomial
+$(v^0)^{m-1-|\alpha|}(v')^\alpha$. Polarization gives the representing
+tensor, smoothly in $x$. When $m=0$ the only polynomial of degree at
+most $-1$ is zero.
+
+Put $G^i=-\Gamma^i_{jk}(x)D_x(q)^jD_x(q)^k$ in this coordinate frame.
+The geodesic equations on $SM$ give
+\[
+ Xv^0=(v^0)^2 G^0,\qquad
+ Xq=v^0(G'-qG^0),\qquad Xx=v^0(1,q).
+\]
+Applying $X$ to $(v^0)^{m-1}W(x,q)$ and dividing by $(v^0)^m$ yields
+\[
+ \big(\partial_{x^0}+q\cdot\partial_{x'}+
+       (G'-qG^0)\cdot\partial_q+(m-1)G^0\big)W
+          = f_x(D_x(q),\ldots,D_x(q)).
+\]
+For $m=0$ the right side is $f(x)$. The coefficients of the angular
+derivatives have degree at most three in $q$, the zeroth order
+coefficient has degree at most two and the source has degree at most
+$m$. This is the only polynomial structure we need here.
+
+The transition from slopes to orthonormal sphere coordinates is
+analytic in the angles and smooth in the base. In fact the weight
+is a power of the positive square root of a quadratic polynomial in
+$q$. Frame changes in slope coordinates are quotients of affine
+functions of $q$ with smooth coefficients. On a smaller product
+neighborhood the denominators and square roots stay away from zero
+and the positive branch extends holomorphically. It follows that
+angular analyticity of $u$ is equivalent to holomorphic extension of
+$W$ in $q$ with joint smoothness on a common product neighborhood.
+
+\subsection*{A common domain for all derivatives}
+
+We first isolate the step that gives a common domain for all
+base derivatives. We use Euclidean balls and the Fourier phase
+$e^{-i x\cdot\xi}$, with unitary normalization.
+
+\begin{lemma}\label{lem:ai-disc}
+Let $F$ be holomorphic on the complex ball of radius $r$ about
+zero, with values in a complex Hilbert space. Suppose
+$\|F\|\le C e^b$ there and $\|F\|\le C$ on the real ball, $b\ge0$.
+For $0<\delta\le1/4$ one has
+$\|F\|\le C e^{2\delta b}$ on the complex ball of radius $r\delta/2$.
+\end{lemma}
+\begin{proof}
+For $z=x+iy$ in the smaller ball, take the line
+$x+\zeta y/\delta$, $|\zeta|\le1$. Apply the maximum principle
+in the upper half-disc to the restriction of $F$ multiplied by
+$\exp(-b(\zeta^2-2i\zeta))$, pairing with unit vectors.
+The real part of $\zeta^2-2i\zeta$ is nonnegative on the diameter,
+at least one on the semicircle, and $2\delta-\delta^2$ at $i\delta$.
+\end{proof}
+
+\begin{lemma}\label{lem:joint-slope}
+Suppose $u(y,q)$ is smooth near $(0,0)$ in $\R^n\times\R^\nu$.
+On a fixed base ball about zero let $V(z)$ be a holomorphic
+$L^2_y$-valued germ in the complex slope $z$ at zero, with
+$V(q)=u(\cdot,q)$ in $L^2_y$ for all small real $q$.
+On a smaller product of balls $V$ has a jointly smooth representative,
+holomorphic in $z$, agreeing pointwise with $u$ for real slopes.
+\end{lemma}
+\begin{proof}
+Choose a smooth base cutoff $\rho$ supported in the smoothness
+region inside the ball and equal to one near zero. For each $\xi$,
+the Fourier transform in the base
+$G(\xi,z)=\widehat{\rho V(z)}(\xi)$ is a continuous linear test of
+$V(z)$ with norm independent of $\xi$. On a sufficiently small
+complex ball of radius $r$ it is therefore uniformly bounded.
+On the real ball it is the transform of $\rho u$, so for every
+$k$ there is a $C_k$ such that
+\[
+ |G(\xi,z)|\le C_k,\qquad
+ |G(\xi,q)|\le C_k(1+|\xi|)^{-2k}
+ \quad (|z|,|q|<r,\ q\text{ real}).
+\]
+Apply Lemma~\ref{lem:ai-disc} with $\delta=1/4$,
+$C=C_k(1+|\xi|)^{-2k}$ and $b=2k\log(1+|\xi|)$. This gives
+\[
+ \sup_{|z|<r/8}|G(\xi,z)|\le C_k(1+|\xi|)^{-k}.
+\]
+The radius is independent of $k$. Cauchy estimates give the same
+decay for every slope derivative on $|z|<r/16$. Fourier inversion
+now permits all mixed derivatives under the integral. For each
+$z$ this gives a representative of $\rho V(z)$ by Plancherel,
+and for real $q$ it recovers $\rho u(\cdot,q)$ pointwise.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:angular}]
+\emph{The real tube.}
+Choose coordinates as above, centered at $p$ with
+$\partial_{x^0}|_p=v_0$. Dilate the base by writing
+$(x^0,x')=\varepsilon(t,x)$. The letter $x$ in this proof denotes
+the rescaled transverse coordinate. Keep the slopes $q$ in the
+original coordinate frame. For $W(\varepsilon(t,x),q)$, the preceding
+equation multiplied by $\varepsilon$ has polynomial right hand side
+of degree at most $m$ and operator
+\[
+ \begin{split}
+ X_0&=Y+E,\qquad Y=\partial_t+q\cdot\partial_x,\qquad
+ E=\varepsilon(g\cdot\partial_q+b),\\
+ G^i&=-\Gamma^i_{jk}(\varepsilon t,\varepsilon x)(1,q)^j(1,q)^k,\qquad
+ g=G^x-qG^t,\qquad b=(m-1)G^t .
+ \end{split}
+\]
+We use $t,x$ as indices for the original coordinate directions.
+The degrees of $g,b$ are at most three and two. Denote the vector
+field part by $X_1$. Use fixed smooth base cutoffs on the
+coefficients equal to one for $|t|\le1/5$, $|x|\le1$, with compact
+support in $|t|<1/4$. All coefficient bounds of fixed order are
+uniform for small $\varepsilon$. Fix also $0\le\chi(t,q)\le1$,
+smooth with compact support in $|t|<1/4$ and equal to one for
+$|t|\le1/5$, $|q|\le1$. We apply $\chi$ only after conjugating
+the polynomial operator.
+
+Along the central lift, $t$ is increasing since $v^0>0$, and the
+rescaled transverse coordinates and slopes satisfy $x'=q$,
+$q'=\varepsilon g(t,x,q)$ from $(x,q)=(0,0)$ at $t=0$. Up to its
+first exit from $|x|,|q|\le1$, integration gives
+$|x|+|q|\le C\varepsilon$ on $|t|\le1/5$. Thus there is no such
+exit for small $\varepsilon$, and the lift stays in the original
+patch on $SM$. In particular the two points corresponding to
+$t=\pm1/8$ lie on the original short segment, at nonzero flow times.
+We can use the coordinates adapted to the tangent hypersurface in
+Section~\ref{sec:contour} by taking $x^0=y$ there.
+
+Fix such an $\varepsilon$. On a tube around this lift let
+$L(t,x,q)$ be the pair of position and slope obtained by solving
+back to time zero. Smooth dependence and uniqueness give smooth
+coordinates $(t,L)$ on a product of a time interval and a small
+label ball, with $X_1L=0$. By regularity at $t=\pm1/8$, shrinking
+the label ball puts two sufficiently narrow closed time bands
+around $\pm1/8$ inside open patches of polynomiality. Choose a time
+cutoff $\theta$ equal to one between the bands, vanishing beyond them
+and changing only inside them. Take a cutoff $\theta_0$ in the label
+ball equal to one near zero, with both cutoffs valued in $[0,1]$. Put
+\[
+ \psi=-10+10\theta(t)\theta_0(L),\qquad U=e^{N\psi},
+\]
+extending the product by zero outside the tube. Then $\psi=0$
+near the mark and $X_1\psi=10\theta'\theta_0(L)$ is supported inside
+the two regular patches. Take $\phi$ between $-10$ and $0$, zero
+near $\supp X_1\psi$ and equal to $-10$ outside a compact subset of
+these patches. For the estimates in this proof, write $u_*$ for
+$W(\varepsilon(t,x),q)$ multiplied by a smooth compact cutoff equal
+to one near both closed supports below. Write $f_*=X_0u_*$. Thus
+\begin{equation}\label{eq:ai-poly}
+ \begin{aligned}
+ f_* &\text{ is locally polynomial of degree }\le m\text{ in }q
+                       \text{ near }\supp(\psi+10),\\
+ u_* &\text{ is locally polynomial of degree }\le m-1\text{ in }q
+                       \text{ near }\supp(\phi+10).
+ \end{aligned}
+\end{equation}
+For $m=0$ the second assertion means local vanishing. Only the degree
+bounds are uniform. The polynomial and its neighborhood may vary
+from point to point. The cutoff is supported in the equation domain inside
+$|t|<1/5$, $|x|,|q|<1$. The order of choices is important.
+We choose $\varepsilon$ small using only the fixed coefficient
+bounds and $\chi$. The tube, the phases and $u_*$ can depend on
+$\varepsilon$. We next take $A$ large depending on all these data
+and keep it fixed as the integer $N$ tends to infinity.
+
+\subsection*{A weighted contraction and polynomial cancellation}
+Write $D=-i\partial$, $Q=-\Delta_q$ and set
+\[
+ \begin{gathered}
+ a=e^{t^2},\qquad \sigma=AN,\qquad B=\sigma^2+aQ,\qquad \kappa=255\sigma^2,\\
+ T=B+\kappa,\qquad R=BT^{-1},\qquad W_N=B^8 R^N .
+ \end{gathered}
+\]
+These operators act in the slope variables at fixed $(t,x)$. We use
+the same letters for their symbols at slope frequency $\eta$.
+The goal is
+\begin{equation}\label{eq:ai-decay}
+ \|V\|_2\le C2^{-N},\qquad V=UW_Nu_* .
+\end{equation}
+The norms are over $t,x,q$ unless specified. We work on smooth
+tests of compact time support in $|t|<1/4$, Schwartz in $(x,q)$.
+The operators used in the conjugation and commutator identities
+preserve this class for each fixed $N$.
+
+For $Z=e^{N\omega}$ with $\omega=\psi$ or $\phi$,
+integration by parts gives
+\[
+ \operatorname{Re}(ZBZ^{-1}v,v)
+ =\sigma^2\|v\|^2+\|\sqrt a\,\partial_qv\|^2
+     -N^2\|\sqrt a\,(\partial_q\omega)v\|^2
+ \ge \tfrac12 \sigma^2\|v\|^2
+\]
+for $A$ large. Apply this first to $ZB^{-1}h$, then to
+$ZT^{-1}h$. In the latter case $Zh=ZRh+\kappa ZT^{-1}h$
+and the cross term is nonnegative. Hence
+\begin{equation}\label{eq:power-separation}
+ \|Z B^{-j}h\|\le (2/\sigma^2)^j\|Zh\|,\qquad
+ \|ZR^j h\|\le\|Zh\|\qquad(j\ge0).
+\end{equation}
+
+We now use the polynomial structure of the data. For either pair
+$(Z,h)=(U,f_*)$ or $(e^{N\phi},u_*)$, put $p=\lfloor m/2\rfloor+1$.
+We claim that
+\begin{equation}\label{eq:ai-input}
+                  \|ZW_Nh\|\le C_p N^{16}4^{-N}.
+\end{equation}
+The point is that increasing the degree requires more derivatives
+of a fixed input, while the exponential rate stays the same.
+
+Write $b_j(v)=\|ZR^j B^8v\|$. The value of $R$ at
+zero frequency is $1/256$, and
+\[
+ R-\frac1{256}=(1-R)\frac{aQ}{256\sigma^2}.
+\]
+The operators $R,B,aQ$ commute. Apply the identity to $R^j B^8v$,
+then multiply by $Z$. Since $\|Z(1-R)w\|\le2\|Zw\|$ by
+\eqref{eq:power-separation} and $\sigma\ge1$, we obtain
+\begin{equation}\label{eq:ai-step}
+ b_{j+1}(v)\le\frac1{256}b_j(v)+2b_j(aQv).
+\end{equation}
+To close this recurrence set $v_i=(aQ)^i h$ for $0\le i\le p$.
+By \eqref{eq:ai-poly} and $2p>m$, $v_p=a^pQ^ph$ vanishes near
+$\supp(\omega+10)$. Since $B^8$ is differential, the same holds
+for $B^8v_p$. Choose constants $H_i$ independent of $N$ with
+$\|B^8v_i\|\le H_i N^{16}$. These use at most $16+2p$ slope
+derivatives of $h$. For $0\le j\le N$ we have
+\[
+ b_j(v_p)\le\|ZB^8v_p\|=e^{-10N}\|B^8v_p\|
+             \le H_p N^{16}4^{-j}.
+\]
+Set $K_p=H_p$ and $K_i=H_i+16K_{i+1}$ for $i<p$.
+Descending induction on $i$ gives
+\[
+                  b_j(v_i)\le K_i N^{16}4^{-j}
+                  \qquad(0\le j\le N).
+\]
+Indeed $b_0(v_i)\le H_iN^{16}$ since $Z\le1$. For the step in $j$,
+use \eqref{eq:ai-step} and
+$K_i/256+2K_{i+1}\le K_i/4$. Taking $i=0$ and $j=N$ gives
+\eqref{eq:ai-input} with $C_p=K_0$.
+
+\subsection*{Conjugation and the energy estimate}
+Write $(\xi,\eta)$ for the frequencies dual to $(x,q)$. Put
+\[
+ H=\partial_t-\xi\cdot\partial_\eta,\qquad
+ M=8+N\kappa/T,\qquad S=-H\log W_N=-M(HB)/B.
+\]
+Here $H$ is the Fourier representation of $Y$. We use $S$ also
+for the self-adjoint multiplier with this real symbol. Then
+\[
+ W_N YW_N^{-1}=Y+S,\qquad W_N E W_N^{-1}=E+F .
+\]
+The correction $F$ is obtained by replacing each polynomial
+coefficient $P(q)$ of $E$, with the base variables suppressed, by
+\begin{equation}\label{eq:ai-F}
+ \sum_{1\le|\alpha|\le\deg P}
+ \frac{(-i)^{|\alpha|}}{\alpha!}(\partial_q^\alpha P)
+       \frac{\partial_\eta^\alpha W_N}{W_N}(D_q).
+\end{equation}
+Indeed $q$ acts by $i\partial_\eta$ on the Fourier side. Commuting
+the multiplier past $P$ gives this finite product rule with the
+coefficient on the left. The final derivative in a first order
+term commutes with $W_N$.
+
+For an operator $C$ write $C^\psi=UCU^{-1}$. Set
+\[
+ \mathcal L=Y+\chi E+S^\psi+\chi F^\psi .
+\]
+Keeping $\chi$ outside the conjugation by $W_N$ gives exactly
+\[
+ \mathcal L V=U\big[ W_N f_*+(\chi-1)W_N(Eu_*)
+                         +N(X_1\psi) W_Nu_*\big].
+\]
+Indeed $\chi=1$ near $\supp(\psi+10)$. Where $\chi\ne1$ the weight
+is $e^{-10N}$ and $\|W_N(Eu_*)\|\le\|B^8(Eu_*)\|=O(N^{16})$.
+On $\supp X_1\psi$ we have $U\le e^{N\phi}$. The extra factor $N$
+in the last term is harmless since $N^{17}(3/4)^N$ is bounded.
+Thus \eqref{eq:ai-input} gives
+\begin{equation}\label{eq:ai-rhs}
+                      \|\mathcal L V\|\le C3^{-N}.
+\end{equation}
+
+Let $\lambda^2=\sigma^2+|\eta|^2$, $\Lambda^2=1+|\xi|^2/\lambda^2$,
+$\mathscr E(v)=\|M^{1/2}\Lambda\widehat v\|^2$, and let $\Pi_b$
+cut off to $|\eta|\le b$. We shall prove
+\begin{equation}\label{eq:ai-energy}
+ \mathscr E(v)\le4\|\mathcal L v\|^2+2(8+N)\|\Pi_\sigma v\|^2 .
+\end{equation}
+Write $J$ for the skew part of $\chi E$ and $P_+,P_-$ for the
+symmetric and skew parts of
+\[
+ \tfrac12(\chi E+(\chi E)^*)+S^\psi-S+\chi F^\psi.
+\]
+For any prescribed $\delta>0$, the order of choices above ensures
+\begin{align}
+ \|M^{-1/2}P_+v\| &\le\delta\,\mathscr E(v)^{1/2},
+                                      \label{eq:ai-R}\\
+ \left|\big(([S+P_+,Y+J+P_-]-[S,Y])v,v\big)\right|
+                 &\le\delta\,\mathscr E(v). \label{eq:ai-com}
+\end{align}
+To see why these are the required estimates, expand
+$\|\mathcal L v\|^2$ as the sum of the squares of the symmetric and
+skew parts applied to $v$, plus the commutator form. Since $M\ge8$,
+\[
+ \|(S+P_+)v\|^2\ge
+ 4\|M^{-1/2}Sv\|^2-8\|M^{-1/2}P_+v\|^2 .
+\]
+The commutator $[S,Y]$ has symbol $-HS$. Thus the main form has
+symbol
+\[
+ H^2\log W_N+4M^{-1}(H\log W_N)^2
+  =M\frac{H^2B}{B}+(3M+B\partial_B M)\left(\frac{HB}{B}\right)^2 .
+\]
+The retained square is decisive. Direct differentiation gives
+\begin{align*}
+ 3M+B\partial_B M&=2M+8+N(\kappa/T)^2,\\
+ a^{-1}H^2B&=|\xi|^2+|\xi-4t\eta|^2+(2-12t^2)|\eta|^2 .
+\end{align*}
+Since $|t|<1/4$ and $a/B\ge\lambda^{-2}$, the main symbol is at
+least $M(|\xi|^2+|\eta|^2)/\lambda^2$. Its form is bounded below
+by $\tfrac12\mathscr E(v)-\tfrac12(8+N)\|\Pi_\sigma v\|^2$. Taking
+$\delta+8\delta^2\le1/4$ proves \eqref{eq:ai-energy}.
+
+\subsection*{Verification of the two error bounds}
+We give the details since the powers of $M$ and the order of
+selection of the cutoffs both matter here. Say that $C$ has order
+$(h,d,r)$ if, writing
+$\|v\|_{\beta,j,l}=\|M^\beta\lambda^j\Lambda^l\widehat v\|$,
+\[
+ \|Cv\|_{\beta-h,j-d,l-r}\le C_{\beta,j,l}\|v\|_{\beta,j,l}.
+\]
+Indices are fixed real numbers. Only finitely many are needed
+in each application. We always allow an increase in any of the three orders.
+Products add orders. Adjoints have the same order by duality.
+Since $M/\lambda\le(8+N)/\sigma\le1$ for $A\ge9$, one may also
+replace $(h+1,d-1,r)$ by $(h,d,r)$.
+
+A smooth scalar coefficient of compact support in $(x,q)$, or
+of compact support in $q$ alone and independent of $x$, has order
+$(0,0,0)$. For factors depending only on $t$ we use smooth functions
+with uniformly bounded derivatives on the slab, including the
+derivatives needed when commuting with $Y$. In fact at two
+frequencies the ratios of $\lambda,M,\Lambda$ in either direction
+are bounded by a fixed polynomial in the frequency difference,
+uniformly in $\sigma\ge1$ and $N$. For $M$ use $T=\sigma^2+a|\eta|^2+\kappa$
+and the positive summand $8$. Fourier convolution now proves the
+claim with finitely many uniform bounds on derivatives. Products
+and fixed derivatives of the smooth coefficients used below obey
+the same estimates.
+
+Both $D_q$ and $\sigma$ have order $(0,1,0)$, while $D_x$ has
+order $(0,1,1)$. The inverses of $B,T$ have order $(0,-2,0)$
+and $N\kappa T^{-1}$ has order $(1,0,0)$. These orders persist
+under conjugation by $U$ and by $U^{-1}$, with an extra small
+factor for each difference from the original operator. Indeed
+the change in a derivative is multiplication by $\pm iN$ times
+a derivative of $\psi$, with $N=\sigma/A$. For $L=B,T$,
+$\Delta=L^\psi-L$ therefore has order $(0,2,0)$ with a factor
+$C_\psi/A$. The identity
+\[
+ (L^\psi)^{-1}=L^{-1}-L^{-1}\Delta(L^\psi)^{-1}
+\]
+gives, for $w=(L^\psi)^{-1}v$,
+\[
+ \|w\|_{\beta,j+2,l}\le C\|v\|_{\beta,j,l}
+   +\frac{C_{\psi,\beta,j,l}}{A}\|w\|_{\beta,j+2,l}.
+\]
+Choose $A$ large enough to absorb the last term for the finite list
+of indices occurring in the products and commutators below.
+The same identity then estimates the inverse differences.
+For $N\kappa(T^\psi)^{-1}$ keep
+$N\kappa$ attached to the first $T^{-1}$ on the right.
+
+For products of these factors, taking the commutator subtracts
+$(0,1,0)$ from the sum of the orders and preserves all explicit
+small factors. Commutation with $Y$ instead preserves
+$h,d$ and increases $r$ by at most one. To check both assertions
+expand by the product rule and use
+\[
+ [zL^{-1},C]=-zL^{-1}[L,C]L^{-1}
+\]
+for the denominators, including conjugates, with $z=1$ or the
+constant $N\kappa$. For two inverses apply the identity twice.
+For derivatives and scalar multipliers the gain follows because
+one derivative lands on a coefficient. This argument also applies
+to inverse differences after the preceding expansion. For $Y$
+use $[Y,D_q]=-D_x$ and $[Y,D_x]=0$. Its action on each coefficient
+preserves the bounds since every $x$-dependent coefficient is
+supported in a bounded slope set. In particular the polynomial
+coefficients in \eqref{eq:ai-F} are always grouped with $\chi$.
+All products in these verifications have bounded length independent
+of $N$.
+
+Consequently $S$ has order $(1,0,1)$, $J$ has order $(0,1,0)$
+with a factor $O(\varepsilon)$, and the symmetric part of $\chi E$
+has order $(0,0,0)$ with the same factor, by integration by parts.
+For $j=|\alpha|$, the quotient in \eqref{eq:ai-F} is a sum of
+products of orders $(h,-j,0)$, $1\le h\le j$. Indeed the first
+logarithmic derivative is $M(\partial_\eta B)/B$. Subsequent
+derivatives either supply another such factor or differentiate
+a rational factor, lowering $d$ by one. For instance differentiating
+$N\kappa/T$ multiplies it by $-(\partial_\eta B)/T$.
+Even with the final derivative, $(h,1-j,0)$ is bounded by $(1,0,0)$
+using $M/\lambda\le1$. This applies also after conjugation.
+
+It follows that $P_\pm$ have order $(1,0,1)$ with arbitrarily
+small bounds. The unshifted errors have a factor $\varepsilon$
+with constants independent of the tube, and the conjugation
+differences have a factor $1/A$ with constants allowed to depend
+on it. Of the five commutators in \eqref{eq:ai-com}, those with
+$J$ or $Y$ have order at most $(1,0,2)$ with small bounds.
+For $[S,P_-]$ and $[P_+,P_-]$ the gain gives $(2,-1,2)$, again
+controlled by $(1,0,2)$ since $M^2/\lambda\le M$. Apply these bounds at $(\beta,j,l)=
+(1/2,0,1)$. The output indices for $P_+$ and the commutator sum
+are $(-1/2,0,0)$ and $(-1/2,0,-1)$, respectively. The latter is
+dual to the input, which proves \eqref{eq:ai-R}--\eqref{eq:ai-com}.
+
+\subsection*{Low frequencies after multiplication by the weight}
+Write $h=W_Nu_*$. On $|\eta|\le4\sigma$ one has $B\le 25\sigma^2$ and
+$T\ge256\sigma^2$, so $\|\Pi_{4\sigma}h\|\le C4^{-N}$, while
+$\|h\|=O(N^{16})$. We have to control $\Pi_\sigma(Uh)$ although the
+smooth phase $\psi$ may have no analytic regularity in $q$.
+
+Suppressing $t,x$, take quadratic functions tangent to $\psi$,
+\[
+ \psi_y(q)=\psi(y)+\nabla_q\psi(y)\cdot(q-y)-C_0|q-y|^2,\qquad
+ a_N(q)=N^{\nu/2}\int e^{N(\psi_y(q)-\psi(q))}\dd y .
+\]
+Choose $C_0$ so that
+$-C_2|q-y|^2\le\psi_y(q)-\psi(q)\le-|q-y|^2$.
+Thus $a_N$ is bounded above and below by positive constants.
+Its first slope derivatives are uniformly bounded as well.
+Substitute $y=q+z/\sqrt N$ before differentiating. The derivative
+of the exponent has size $O(|z|^2)$ by Taylor's formula for
+$\nabla_q\psi$.
+
+In $a_NV=N^{\nu/2}\int e^{N\psi_y}h\dd y$, the part with
+$|y|\ge2$ costs at most $Ce^{-10N}\|h\|$ by Gaussian integration,
+since $\psi(y)=-10$ there. For $|y|\le2$ the Fourier transform
+of $e^{N\psi_y}$ is bounded in modulus by
+$CN^{-\nu/2}\exp(-|\eta|^2/(4C_0N))$, by completing the square
+and using $\sup\psi_y\le0$. Its $L^1$ tail beyond $2\sigma$ is
+$O(e^{-c A^2N})$. Splitting $h$ at $4\sigma$, Young's inequality gives
+\[
+ \|\Pi_{2\sigma}(a_NV)\|\le Ce^{-10N}\|h\|
+    +CN^{\nu/2}\big(\|\Pi_{4\sigma}h\|+e^{-cA^2N}\|h\|\big)
+ \le C3^{-N}
+\]
+for $A$ large. The Gaussian estimates are uniform in the suppressed
+variables.
+
+Let $J_\sigma$ be a smooth Fourier cutoff valued in $[0,1]$, equal to
+one up to $\sigma$ and zero beyond $2\sigma$, rescaled from a fixed profile. Then
+\[
+ \Pi_\sigma V=\Pi_\sigma a_N^{-1}J_\sigma(a_NV)
+                  +\Pi_\sigma[J_\sigma,a_N^{-1}](a_NV).
+\]
+In the commutator kernel the factor
+$a_N^{-1}(q')-a_N^{-1}(q)$ costs $C|q'-q|$. The first absolute
+moment of the convolution kernel of $J_\sigma$ is $O(1/\sigma)$, so
+\[
+ \|\Pi_\sigma V\|\le C3^{-N}+C\sigma^{-1}\|V\|.
+\]
+Since $\mathscr E(V)\ge8\|V\|^2$ and $(8+N)/\sigma^2\to0$, absorption
+in \eqref{eq:ai-energy} using \eqref{eq:ai-rhs} proves
+\eqref{eq:ai-decay}.
+
+\subsection*{Inverting the multiplier}
+The same contraction estimate \eqref{eq:power-separation}
+controls the exact inverse
+\[
+ u_*=\sum_{j=0}^N\binom Nj\kappa^j B^{-j-8}W_Nu_* .
+\]
+Keep just the terms $j\ge dN$, for a small fixed $d>0$, and call
+their sum $v_N$. By \eqref{eq:ai-decay},
+\[
+ \|U(u_*-v_N)\|\le C 2^{-N}\sum_{j<dN}\binom Nj510^j
+                 \le C e^{-\tau N}
+\]
+for some $\tau>0$. Indeed the sum is bounded by
+$e^{bdN}(1+510e^{-b})^N$. Fix $b$ large and then $d$ small.
+In particular $\|u_*-v_N\|_{L^2(O\times Q_0)}\le C e^{-\tau N}$
+for fixed base and slope balls $O,Q_0$ about zero on which $U=1$.
+
+On the other hand $v_N$ is obtained from $u_*$ by the multiplier
+\[
+ \sum_{j\ge dN}\binom Nj(\kappa/T)^j (B/T)^{N-j}.
+\]
+This is a binomial tail between zero and one. For $|\eta|\ge L N$
+it is at most $2^N(255 A^2/L^2)^{dN}\le e^{-\tau N}$ if $L$ is
+large enough. Thus $w_N=\Pi_{LN}v_N$ satisfies the same exponential
+error bound on $O\times Q_0$.
+
+Take $H_0=L^2(O)$. The partial slope transform of the fixed smooth
+input $u_*$ is integrable with values in $H_0$ even after multiplication
+by $1+|\eta|$. Since the truncated symbol has modulus at most one,
+Fourier inversion gives uniformly bounded Lipschitz constants for
+$w_N$ on real slopes with values in $H_0$. It also gives entire
+extensions with
+\[
+                \|w_N(z)\|_{H_0}\le C e^{LN|\im z|}.
+\]
+Averaging the real error over a ball of radius $r$ centered at
+$q\in\tfrac12 Q_0$ bounds its norm at $q$ by
+$C(r+r^{-\nu/2}e^{-\tau N})$. Taking $r=e^{-2\tau N/(\nu+2)}$
+gives a uniform bound $Ce^{-\tau_1 N}$, $\tau_1=2\tau/(\nu+2)$,
+for all large $N$.
+
+Apply Lemma~\ref{lem:ai-disc} to $w_{N+1}-w_N$ on a complex ball of
+radius $r_0$ whose real slice lies in $\tfrac12 Q_0$. Its bounds on
+the real and complex balls are $C'e^{-\tau_1 N}$ and
+$C'e^{Lr_0 N}$, respectively. Choose $\delta>0$ small enough that
+$2\delta(\tau_1+Lr_0)<\tau_1/2$. The differences are summable
+uniformly on the ball of radius $r_0\delta/2$. The holomorphic
+limit agrees with $u_*$ on real slopes in $H_0$. Applying
+Lemma~\ref{lem:joint-slope} yields joint smoothness. The cutoff
+equals one near the marked point. Undo the base dilation and divide
+by the analytic weight $|D_x(q)|_g^{m-1}$ in the original chart to
+obtain the asserted extension of $u$ on $SM$.
+\end{proof}
+
+\section{The Laurent coefficients at a marked direction}\label{sec:contour}
+
+Here and in Sections~\ref{sec:shear-selection} and~\ref{sec:scaled-CR}
+we assume $n\ge3$ and put $l=n-2$. Section~\ref{sec:final} treats
+the surface case by a local reduction. Let $u$ be the solution of
+$Xu=\ell_m f$ in Theorem~\ref{thm:onepatch}. For each $x$ with $s(x)<0$,
+the restriction $u(x,\cdot)$ agrees on some nonempty open subset of
+the angular patch $A$ with the restriction of a symmetric tensor at
+$x$, or with zero for $m=0$. Both functions are analytic on $A$.
+Since $A$ is connected, they agree throughout $A$ for this $x$.
+The neighborhood of agreement initially available may vary with $x$.
+
+\subsection*{Two angular charts on the unit sphere bundle}
+First fix coordinates on the base. Multiply $s$ by a positive constant
+so that $|ds_p|=1$. As $ds_p(v_0)=0$, we may complete
+$\nabla s(p),v_0$ to an orthonormal basis of $T_pM$ with vectors
+$e_1,\ldots,e_l$. Define normal coordinates $(r,y,z)\in
+\R\times\R\times\R^{n-2}$ by
+\[
+ x=\exp_p\big(r\nabla s(p)+y v_0+\textstyle\sum_j z_j e_j\big).
+\]
+Since $dr_p=ds_p$, replacing $r$ by $s$ gives
+smooth base coordinates $x=(s,y,z)$ with $z\in\R^l$,
+$\partial_y|_p=v_0$ and $\partial_s|_p=\nabla s(p)$.
+The functions $y,z_j$ retain zero covariant Hessian at $p$, so
+\[
+                  \Gamma^y_{ab}(p)=\Gamma^{z_j}_{ab}(p)=0.
+\]
+We impose no such condition on $\Gamma^s_{ab}$.
+
+For $v\in S_xM$, write $v^s=ds_x(v)$, $v^y=dy_x(v)$ and
+$v^z=(dz_j|_x(v))_{j=1}^l$. On the hemisphere $v^y>0$ use slopes
+$q=(\alpha,c)=(v^s/v^y,v^z/v^y)\in\R\times\R^l$. As in
+Section~\ref{sec:arc-isolated}, set
+\[
+ \begin{split}
+ D_x(q)&=\partial_y+\alpha\partial_s+c\cdot\partial_z,\qquad
+ v_x(q)=D_x(q)/|D_x(q)|_g\in S_xM,\\
+ W(x,q)&=|D_x(q)|_g^{m-1}u(x,v_x(q)).
+ \end{split}
+\]
+The marked point has coordinates $(p,0)$. Choose a product of
+neighborhoods of $p$ and $0$ mapping into the given angular patch.
+Angular analyticity gives a holomorphic extension of $W$ in $q$
+on a fixed complex ball, smooth in all variables.
+
+A second chart on $v^s>0$ uses
+\[
+               t=v^y/v^s\in\R,\qquad b=v^z/v^s\in\R^l .
+\]
+On the overlap $t>0$ and $q=(1/t,b/t)$. In particular, the marked
+direction is approached as $t\to+\infty$ with $b$ bounded.
+For real $b$ near zero and $t$ large and positive, the same function
+$u$ in this second chart has weighted expression
+\[
+ \begin{split}
+ V&=\partial_s+t\partial_y+b\cdot\partial_z,\\
+ U(x,t,b)&=|V|_g^{m-1}u(x,V/|V|_g)
+              =t^{m-1}W(x,1/t,b/t).
+ \end{split}
+\]
+The last formula defines the holomorphic continuation of $U$ to
+$|t|$ large and $b$ near $0$ in $\C^l$. In particular its values at
+large negative $t$ use only the germ near $v_0$. No values of $u$
+near $-v_0$ enter. Writing $W_j(x,q)$ for the homogeneous Taylor
+term of degree $j$ in the original slopes, we obtain
+\begin{equation}\label{eq:arc-laurent}
+ U(x,t,b)=\sum_{j\ge0}t^{m-1-j}W_j(x,1,b).
+\end{equation}
+The coefficient $W_j(x,1,b)$ is polynomial in $b$. At $s(x)<0$
+the tensor identity proved above gives $W_j=0$ for $j\ge m$.
+Thus $U$ is polynomial in $t$ there, and is zero if $m=0$.
+
+Apply the slope equation from Section~\ref{sec:arc-isolated} in
+the second chart. In the rest of this calculation $q$ and $c$
+denote coefficients of that equation. Write $G^i=-\Gamma^i_{ab}V^aV^b$.
+We obtain for real $b$ and large positive $t$
+\begin{equation}\label{eq:arc-spray}
+ (\partial_s+t\partial_y+b\cdot\partial_z+
+       q\partial_t+g\cdot\partial_b+c)U=f_x(V,\ldots,V),
+\end{equation}
+where
+\[
+ q=G^y-tG^s,\qquad g=G^z-bG^s,\qquad c=(m-1)G^s .
+\]
+For $m=0$ the source is $f(x)$. The equation extends first in
+$t$ and then in $b$ by holomorphy, including for base derivatives.
+All three coefficients are polynomial in $(t,b)$, real on real
+arguments and of degrees in $t$ at most $3,2,2$, respectively.
+The choice of transverse coordinates gives the identity
+\[
+                         g(0,t,0)\equiv0,
+\]
+since here $G^z$ vanishes at $x=0$ and $b=0$.
+
+\subsection*{Removing the polynomial terms}
+Fix a sufficiently large $T_{\rm out}\ge1$ so that the circle
+$|t|=T_{\rm out}$ lies in the domain of convergence for all $x,b$
+in the chosen product patch. Define, for $\eta\in\C$,
+\begin{equation}\label{eq:arc-borel}
+ K(x,b,\eta)=\frac1{2\pi i}\oint_{|t|=T_{\rm out}}
+                         e^{-it\eta}U(x,t,b)\,dt
+   =\sum_{j\ge0}\frac{(-i\eta)^j}{j!} W_{m+j}(x,1,b).
+\end{equation}
+This is the Fourier--Borel transform of the analytic functional
+defined by the contour. The series is the classical exponential
+generating series of the negative Laurent coefficients, with a
+rotation of the argument \cite{Po,Ma}. It is holomorphic in $b$ and entire of
+exponential type at most $T_{\rm out}$ in $\eta$. On $s<0$ the
+function $U$ is polynomial in $t$ by the preceding angular identity,
+so $K=0$ there. This argument needs no choice of a polynomial
+extension in the base across $s=0$.
+
+One can equivalently subtract a tensor first when $m\ge1$.
+Use the interpolation construction of Section~\ref{sec:rs-contact}
+with all sampling directions in $A$. Applying its fixed linear
+reconstruction map to the values of $u$ gives a smooth tensor $a$
+throughout the base patch. For $s<0$ it represents $u$ on all of $A$
+by the identity proved at the start of this section. Thus
+$u-\ell_{m-1}a$ vanishes there and satisfies the transport equation
+with source $\ell_m(f-d^sa)$. In the second chart the subtracted
+term is a polynomial in $t$ of degree at most $m-1$. Its contour
+integral in \eqref{eq:arc-borel} is zero for every $x$. In particular,
+the same $K$ arises from both constructions.
+
+Use $D=-i\partial$ in unscaled variables. Integration by parts gives
+$t\mapsto-D_\eta$ and $D_t\mapsto\eta$. The polynomial source in
+\eqref{eq:arc-spray} is killed by the same contour, giving
+\begin{equation}\label{eq:arc-P}
+ \big[D_s-D_\eta D_y+b\cdot D_z+
+ q(x,-D_\eta,b)\circ\eta+g(x,-D_\eta,b)\cdot D_b
+                   -i c(x,-D_\eta,b)\big]K=0 .
+\end{equation}
+Multiplication by $\eta$ acts first. For complex $b$ the derivative
+$D_b$ can be taken in its real directions. The coefficients of
+\eqref{eq:arc-laurent} are real on real arguments, hence
+$K(x,b,-\eta)=\overline{K(x,b,\eta)}$ for real $b,\eta$.
+
+\begin{lemma}\label{lem:arc-finish}
+Suppose that on some real product neighborhood
+$O\subset M\times\R^{n-2}$ of $(p,0)$,
+for all $R\ge1$,
+\begin{equation}\label{eq:arc-poly-target}
+  \int_O\int_R^{2R}|K(x,b,\eta)|^2\,d\eta\,dx\,db\le C R^C .
+\end{equation}
+Then $(p,v_0)$ is regular for $u$.
+\end{lemma}
+\begin{proof}
+Shrink $O$ to a relatively compact product neighborhood so that
+$K$ is bounded there for $|\eta|\le1$. Reality gives the same
+estimate on negative shells. Summation over dyadic shells yields
+$(1+|\eta|)^{-N}K\in L^2(O\times\R)$ for $2N>C$. We use the
+distributional inverse Fourier transform with normalization
+\[
+             k(x,b,t)=\frac1{2\pi}\int_{\R}e^{it\eta}K(x,b,\eta)\,d\eta .
+\]
+
+For the support implication of Paley--Wiener type
+\cite[Theorem~7.3.1]{H2}, the contour permits a direct argument.
+Write
+$T=T_{\rm out}$ and insert $e^{-\varepsilon\eta^2}$ before inversion.
+The Gaussian formula continued to complex centers gives
+\[
+ k_\varepsilon(x,b,t)=\frac1{2\pi i}\oint_{|\zeta|=T}
+ \frac{\exp(-(t-\zeta)^2/(4\varepsilon))}{\sqrt{4\pi\varepsilon}}\,
+                 U(x,\zeta,b)\,d\zeta.
+\]
+Fubini follows from Gaussian domination. For $|t|\ge2T$ and $|\zeta|=T$,
+\[
+ \operatorname{Re}((t-\zeta)^2)
+   =\tfrac12(t-2\operatorname{Re}\zeta)^2+\tfrac12t^2-T^2
+   \ge T^2.
+\]
+Thus $k_\varepsilon$ tends to zero there locally uniformly.
+It tends to $k$ in distributions by testing against rapidly
+decreasing Fourier transforms. Hence $\supp k\subset\{|t|\le2T\}$.
+
+The frequency equation holds in distributions tempered in $\eta$
+locally in $(x,b)$. Indeed, after transposition every derivative
+falls on a coefficient or a test function. Compact frequency cutoffs
+can then be removed by the weighted $L^2$ bound for $K$ alone.
+Inverting \eqref{eq:arc-P} yields \eqref{eq:arc-spray} for $k$
+with zero right hand side. The coefficient of $\partial_s$ is one.
+By smooth dependence and compactness, on a smaller $(x,b)$ patch
+all points with $|t|\le2T+1$ flow back to $s<0$ within the original
+patch. There $k=0$. Straightening the vector field and multiplying
+by an integrating factor reduce distributional uniqueness to
+$\partial_s k=0$ in flow coordinates. Together with the support
+bound this gives $k=0$ for all $t$ on one smaller patch.
+
+Consequently $K=0$ there. Formula~\eqref{eq:arc-borel} gives
+$W_j(x,1,b)=0$ for every $j\ge m$. Polynomial identity in $b$ and
+homogeneity imply $W_j(x,\alpha,c)=0$ for every $j\ge m$ and all
+$(\alpha,c)$. For $(x,v)$ near $(p,v_0)$ in $SM$ this gives
+\[
+ u(x,v)=(v^y)^{m-1} W(x,v^s/v^y,v^z/v^y)
+         =\sum_{j=0}^{m-1}(v^y)^{m-1-j}W_j(x,v^s,v^z).
+\]
+The coefficients are smooth in $x$. For $m\ge1$, polarization gives
+a smooth symmetric $(m-1)$-tensor $a$ with $u=\ell_{m-1}a$ there.
+For $m=0$ the sum is empty and $u=0$.
+\end{proof}
+
+\section{From doubling to a local estimate}\label{sec:shear-selection}
+
+We isolate the analytic assertion left by the contour reduction.
+The notation for the coefficients is that of \eqref{eq:arc-P}.
+
+\begin{theorem}[Real-axis growth]\label{thm:growth}
+Let $n\ge3$. Let $q,g,c$ have smooth base coefficients, be polynomial
+in $(t,b)$, real on real arguments, and have degrees in $t$ at most
+$3,2,2$ respectively. Assume $g(0,t,0)\equiv0$.
+Let $K$ be smooth in $x=(s,y,z)$ near zero, holomorphic in $b$
+near zero and entire in $\eta$, with the same holomorphy for base
+derivatives. Suppose $K$ satisfies \eqref{eq:arc-P} and vanishes
+over $s<0$. If for some $T_{\rm out}\ge1$ on a fixed product patch
+\begin{equation}\label{eq:ss-contour}
+ |\partial_x^\alpha K(x,b,\eta)|\le C_\alpha e^{T_{\rm out}|\eta|},
+ \qquad \eta\in\C,\qquad |\alpha|\le1 ,
+\end{equation}
+then \eqref{eq:arc-poly-target} holds on a smaller real patch.
+\end{theorem}
+
+The proof occupies this section and the next two. First select
+a box where a failure of doubling for Gaussian weights would give
+a small transport residual. Then use a positive commutator to
+exclude such a box. Gaussian regularization and weighted
+commutators are familiar in unique continuation for partially
+analytic operators \cite{Ta,LL}. The difficulty here is that
+the marked direction is tangent to $s=0$ and only a germ in
+the velocities is given. We prove the required estimate directly.
+
+The variable $\eta$ will now be positive real except in estimates
+by holomorphic translation. The three parameters in the proof are
+\[
+ h=R^{-1},\qquad L=\kappa R^2/d_0^4,\qquad A=hL.
+\]
+Here $R$ is the central frequency, $d_0$ a local depth, and $L$
+the size of the exponent. The quantity $A$ is the size of a weight
+derivative in the scaled equation. The difficult range allows $A$
+to tend to zero while $L$ tends to infinity.
+
+\subsection*{Scaled boxes}
+In this section $u$ denotes the real part of the slope $b$. Put
+$d=a-s-y^2-|z|^2-|u|^2$, for $a>0$ small.
+Use centers $(x_0,u_0,R)$ with $s_0\ge0$, $d_0=d(x_0,u_0)>0$
+and $R\ge4$. Set
+\begin{equation}\label{eq:ss-coord}
+\begin{gathered}
+ s=s_0+d_0 S,\qquad y=y_0+d_0Y,\qquad
+ z=z_0+d_0 u_0 S+d_0^2 Z,\\
+ b=u_0+d_0 B,\qquad B=U+i\beta,\qquad
+ \eta=Rr,\qquad k=K(x,b,Rr).
+\end{gathered}
+\end{equation}
+Use $D_j=-ih\partial_j$ in the scaled variables throughout this
+section and the next, and write $T=D_r$. The shear cancels the
+central slope and the narrower $Z$ scale restores the coefficient
+of the remaining slope to one. Explicitly
+\[
+ d_0(\partial_s+t\partial_y+b\cdot\partial_z)
+      =\partial_S+t\partial_Y+B\cdot\partial_Z .
+\]
+Thus $hd_0$ times \eqref{eq:arc-P} gives $P^0 k=0$, with
+\begin{equation}\label{eq:ss-physical}
+\begin{aligned}
+ P^0&=D_S-TD_Y+B\cdot D_Z+R^0,\\
+ R^0&=\sum_{j=0}^3 a_j T^j\circ r+
+       \sum_{i=1}^l\sum_{j=0}^2 b_{ij}T^j D_{U_i}
+           +\sum_{j=0}^2 c_j T^j .
+\end{aligned}
+\end{equation}
+The three sums come from $d_0 q(x,-T,b)\circ r$,
+$g(x,-T,b)\cdot D_U$ and $-ihd_0 c(x,-T,b)$, respectively.
+All coefficients are bounded with their fixed derivatives.
+We will use their smallness only for the lower estimate.
+
+Let $\mathcal C_t$ be the real box
+$\max(|S|,|Y|,|Z|,|U|,|r-1|)<t$ with Euclidean norms on vector
+blocks. Its Jacobian to the original variables is $R d_0^{2+3l}$.
+Fix $0<c<1/100$ sufficiently small and put $\sigma=c/100$.
+The letter $c$ here and below denotes a size parameter, distinct
+from the zeroth order spray coefficient. Extend $d/d_0$ in the
+scaled slope by
+\begin{align*}
+ D_0(B)
+ &=\frac{a-s-y^2-|z|^2-b\cdot b}{d_0}\\
+ &=1-S-2y_0Y-d_0Y^2-2z_0\cdot (u_0 S+d_0Z)\\
+ &\hspace{10mm}-d_0|u_0 S+d_0Z|^2-2u_0\cdot B-d_0 B\cdot B .
+\end{align*}
+The dot product here is complex bilinear. Since $d_0\le a$ and
+$|y_0|,|z_0|,|u_0|\le\sqrt a$, we have
+$D_0(B)=1-S+O(\sqrt a)$ in each fixed smooth norm on
+$\mathcal C_{6c}$ and its fixed small complex enlargements in
+$U,r$. For small enough $a$, $|D_0|\ge1/2$ there and all arguments
+lie in the original patches. Define
+\[
+ W_0=r^2D_0(B)^{-4},\qquad
+ \mathcal F=(k,D_Yk,\delta D_Zk),\quad 0<\delta\le1 .
+\]
+All function norms below are $L^2$ norms with Hilbert sums over
+components. On the real slice $LW_0=\kappa\eta^2/d^4$.
+
+\subsection*{Selection by doubling}
+By \eqref{eq:ss-contour} and \eqref{eq:ss-coord} there is a
+$C_*\ge1$ such that $\|\mathcal F\|_{\mathcal C_\sigma}\le
+ C_* e^{2T_{\rm out}R}$ on every real core. For $\kappa>0$ set
+\begin{equation}\label{eq:ss-sup}
+ M(\kappa)=\max\left(C_*,\ 
+ \sup_{x_0,u_0,R}
+ \|e^{-L W_0}\mathcal F\|_{\mathcal C_\sigma}\right).
+\end{equation}
+The norm uses scaled real Lebesgue measure $dS\,dY\,dZ\,dU\,dr$.
+Since $1/4\le W_0\le 4$ on the real core and $d_0\le a$,
+this supremum is finite.
+
+\begin{lemma}\label{lem:ss-select}
+Let $R_0\ge10$ and $L_0\ge8T_{\rm out}R_0$. If
+\begin{equation*}\tag{D}\label{eq:failure}
+                     M(\kappa)>2 e^{4L_0}M(2\kappa)
+\end{equation*}
+for some $\kappa>0$, there is a box with $L>L_0$, $R>R_0$,
+$0<A<8T_{\rm out}$, and, for $M=M(\kappa)$,
+\begin{align}
+ \|e^{-LW_0}\mathcal F\|_{\mathcal C_\sigma}&>M/2,
+                  \label{eq:ss-core}\\
+ \|e^{-LW_0}\mathcal F\|_{\mathcal C_{6c}}&\le C_w M.
+                  \label{eq:ss-wide}
+\end{align}
+Conversely, if \eqref{eq:failure} is impossible for all
+$\kappa=2^{-j-1}$, $j\ge0$, at some fixed $L_0$, then
+\eqref{eq:arc-poly-target} holds on a smaller patch.
+\end{lemma}
+\begin{proof}
+Choose a box satisfying \eqref{eq:ss-core}, possible since
+$M/2>C_*$. The two bounds
+\[
+ M/2<\|e^{-LW_0}\mathcal F\|_{\mathcal C_\sigma}
+ \le\min\{e^{4L}M(2\kappa),\,C_*e^{2T_{\rm out}R-L/4}\}
+\]
+give $L>L_0$ and $L<8T_{\rm out}R$, hence $R>R_0$.
+
+Recenter at any point of $\mathcal C_{6c}$ with $s\ge0$.
+Then $d_1/d_0$ and $R_1/R$ are bounded above and away from zero,
+$R_1\ge4$, and $|u_1-u_0|/d_0\le6c$. The last inequality controls
+the shear term in the change of $Z$ coordinates. Thus the affine
+changes between the two sets of scaled variables have uniformly
+bounded linear parts and inverses. Each new core contains a ball
+of fixed positive radius in the original scaled variables, so a
+bounded number suffice by packing. The Jacobians and the derivative
+factors $d_0/R,\delta d_0^2/R$ are comparable across such boxes.
+The exponent $\kappa\eta^2/d^4$ is identical at each physical point.
+This proves \eqref{eq:ss-wide} since $K$ and its derivatives vanish
+over $s<0$.
+
+For the converse take $2^k\ge2 e^{4L_0}$, $k$ an integer.
+Iteration gives $M(2^{-j})\le M(1)2^{jk}$.
+Given $R\ge4$ choose $R^2\le2^j\le2R^2$. On a smaller fixed patch
+where $d\ge a/2$, the weight $e^{-2^{-j}\eta^2/d^4}$ is bounded
+below by a positive constant for $R\le\eta\le2R$.
+A bounded number of cores, depending on $a,c$, covers this set
+where $s\ge0$. Indeed in $(x,u,\eta/R)$ the set is bounded and
+the cores contain balls of a uniform radius depending on $a,c$.
+Their physical Jacobians are $O_a(R)$, hence the integral in
+\eqref{eq:arc-poly-target} is $O_{a,c}(R^{4k+1})$.
+Bounded frequencies follow from \eqref{eq:ss-contour}.
+\end{proof}
+
+\subsection*{An estimate for translations}
+We use the same elementary argument twice. For a function of a
+real variable on a box, take the translate as a function with
+values in $L^2$ of the \emph{whole} box, including the translated
+coordinate. All real translation bounds then follow by inclusion.
+Complex translations use the rough bound \eqref{eq:ss-contour}.
+
+More precisely, let $F$ be holomorphic with values in a complex
+Banach space on a neighborhood of $|\zeta|\le b$, with
+$\|F\|\le M_1$ on the real diameter and $\|F\|\le M_1e^{D/h}$
+on the disc, $D\ge0$. Then
+\begin{equation}\label{eq:ss-lines}
+ \|F(\zeta)\|\le M_1 e^{3D|\zeta|/(bh)},\qquad
+ h^j\|F^{(j)}(0)\|\le j!\,e^{3D/b} M_1\quad(h\le b).
+\end{equation}
+Use the barrier of Lemma~\ref{lem:ai-disc}. On the upper and lower
+half-discs respectively put
+$p_\pm(\zeta)=(\zeta/b)^2\mp2i\zeta/b$. Its real part is
+nonnegative on the diameter and equals $1+2t-2t^2\ge1$ on the
+arc, for $t=|\operatorname{Im}\zeta|/b$. Pair $e^{-Dp_\pm/h}F$
+with unit dual vectors and apply the maximum principle.
+Now $|p_\pm|\le3|\zeta|/b$, and Cauchy's formula at radius $h$
+gives the derivative estimate.
+
+On a bidisc with the same bounds on the real square and the full
+bidisc, we also have
+\begin{equation}\label{eq:ss-mixed}
+ h^{j+1}\|\partial_\zeta^j\partial_\tau F(0,0)\|
+      \le j!\, e^{6D/b} M_1.
+\end{equation}
+For real $\zeta$, apply \eqref{eq:ss-lines} in $\tau$ to bound
+$h\partial_\tau F(\zeta,0)$ by $e^{3D/b}M_1$.
+For complex $\zeta$, Cauchy's estimate in $\tau$ at radius $h$
+bounds the same function by $M_1 e^{D/h}$.
+Apply \eqref{eq:ss-lines} in $\zeta$.
+All translates below are holomorphic in the uniform norm on
+compact boxes by the Cauchy formula, hence also in their $L^2$
+spaces for each fixed finite measure.
+
+\subsection*{A complex weight and its cutoff}
+In the rest of the section assume \eqref{eq:ss-core} and
+\eqref{eq:ss-wide}, and set $A_{\max}=8T_{\rm out}$.
+Let $0<q_0\le1$, $q_b=q_0c^2$, $\lambda=q_b/20$, and
+$\delta=q_b/K_0$ with $K_0\ge1$ to be fixed independently of $q_0$.
+We now use $W$ for a holomorphic weight. Put
+\begin{align*}
+ E_0&=(r-1)^2+S^2+Y^2+|Z|^2+|U|^2,\\
+ W&=W_0+q_0\big((r-1)^2+S^2+Y^2+|Z|^2+B\cdot B\big),\\
+ \phi&=W+q_b|\beta|^2/(\delta A)^2,\qquad
+ G=e^{-L\phi}\mathcal F,\qquad v=e^{-L\phi}k .
+\end{align*}
+Keeping the imaginary part of $W$ merely multiplies the weighted
+unknown by a unit complex factor. It makes the second translation
+argument holomorphic at fixed $\beta$ and removes $W$ altogether
+from the conjugated Cauchy--Riemann operators. Derivatives of the
+complex weight are kept in the transport operator.
+
+Let $\Omega_j=\mathcal C_{jc}\times\{|\beta|<j\delta A\}$.
+Choose a smooth product cutoff $0\le\chi\le1$, one on $\Omega_1$,
+compactly supported in $\Omega_2$, with fixed profiles in each
+real block and in $\beta/(\delta A)$. Now use the measure
+$dS\,dY\,dZ\,dU\,dr\,d\beta/h^l$.
+
+\begin{lemma}\label{lem:ss-G}
+For $K_0$ sufficiently large and all sufficiently large $L$,
+\begin{align}
+ \|\chi G\|&\ge c_* M e^{-\lambda L/2},\qquad c_*>0,
+                                            \label{eq:ss-lower}\\
+ \|G\|_{\Omega_3}&\le M e^{\lambda L},\qquad
+ \|G\|_{\Omega_3\setminus\Omega_{3/4}}\le M e^{-6\lambda L}.
+                                            \label{eq:ss-upper}
+\end{align}
+The choice of $K_0$ is independent of $q_0,a$. The threshold for
+$L$ may depend on all fixed parameters.
+\end{lemma}
+\begin{proof}
+For a real unit vector $\omega$ translate $H=e^{-LW_0}\mathcal F$
+in the slope and take
+\[
+ F(\zeta)=\big[H(S,Y,Z,U+\zeta\omega,r)\big]\in L^2(\mathcal C_{3c}).
+\]
+For real $|\zeta|\le c$ the norm is at most $C_wM$ by
+\eqref{eq:ss-wide}. On the complex disc it is at most
+$C_w M e^{D/h}$ with fixed $D$, by \eqref{eq:ss-contour},
+$|D_0|\ge1/2$ and $L\le A_{\max}/h$. Fixed prefactors are absorbed
+in $e^{1/h}$ by raising the threshold. These bounds are uniform
+in $\omega$ and the small parameters. Taking $\zeta=i|\beta|$ and
+$\omega=\beta/|\beta|$ in \eqref{eq:ss-lines} gives
+\[
+ \|H(U+i\beta)\|_{\mathcal C_{3c}}^2
+    \le C_w^2 M^2 e^{C_1|\beta|/h},
+ \qquad C_1=6D/c,\quad |\beta|\le c .
+\]
+
+For the lower bound restrict $F$ to the core $\mathcal C_\sigma$.
+Its norm exceeds $M/2$ at zero and is at most $C_w e^{3D/c}M$
+on the disc $|\zeta|\le h$. By Cauchy's estimate its derivative
+is bounded by $2C_w e^{3D/c}M/h$ on the half disc.
+Consequently $\|H(U+i\beta)\|_{\mathcal C_\sigma}\ge M/4$
+for $|\beta|\le\alpha h$, with fixed $\alpha>0$ sufficiently small.
+Here $q_0 E_0\le5q_0\sigma^2<\lambda/2$ and the Gaussian exponent
+is at most $q_b\alpha^2/(\delta^2 L)\le1$ for large $L$.
+Then $\alpha h\le\delta A$ and the scaled $\beta$ volume is fixed.
+This gives \eqref{eq:ss-lower}.
+
+For the upper bounds, on each $\beta$ slice and each subset of
+$\mathcal C_{3c}$ the squared norm of $G$ is at most $C_w^2 M^2$
+times the exponential of
+\[
+ C_1|\beta|/h+2q_0 L|\beta|^2
+      -2q_bL|\beta|^2/(\delta A)^2-2q_0L\inf E_0 .
+\]
+Take $K_0$ so large that, for all $0<q_0\le1$,
+\[
+ 3\delta A_{\max}<c/4,\qquad
+ 3C_1\delta+18q_0\delta^2 A_{\max}^2\le\lambda .
+\]
+This is possible since $\delta=q_b/K_0$. On $\Omega_3$ the
+positive part is at most $\lambda L$. On a nonempty slice of
+$\Omega_3\setminus\Omega_{3/4}$, either $|\beta|\ge3\delta A/4$
+or $\inf E_0\ge(3c/4)^2$. Thus the exponent there is at most
+$\lambda L-9q_bL/8\le-20\lambda L$. Integration and taking square
+roots give \eqref{eq:ss-upper}. The scaled imaginary volume costs
+only $C_l(3\delta L)^l$. This is important since no lower bound
+for $L$ in terms of $\log(1/h)$ is available.
+\end{proof}
+
+\subsection*{Uniform derivative bounds}
+Set
+\[
+ \begin{gathered}
+ \mathcal V=\{1,D_Y,\delta D_Z\},\qquad
+ w=\chi v,\qquad N=\sum_{V\in\mathcal V}\|Vw\|,\\
+ P=e^{-L\phi}P^0 e^{L\phi},\qquad
+ \mathcal D=e^{-L\phi}h\partial_{\bar B}e^{L\phi}.
+ \end{gathered}
+\]
+We first record the normalization. For $X=Y,Z_i$,
+\[
+ D_Xw=\chi e^{-L\phi}D_Xk+iA\phi_Xw+(D_X\chi)v.
+\]
+The derivatives $\phi_X$ are uniformly bounded. By
+\eqref{eq:ss-upper} the last term is $O(hM e^{-6\lambda L})$
+in norm. Hence $\|\chi G\|\le C N+C hM e^{-6\lambda L}$ and
+\eqref{eq:ss-lower} gives $N\ge M e^{-\lambda L}$ for large $L$.
+On $\Omega_1$, $v=w$. On the rest of $\Omega_3$ we have the collar
+estimate in \eqref{eq:ss-upper}. Applying the product rule to $v$
+therefore gives, for $V\in\mathcal V$,
+\begin{equation}\label{eq:ss-window}
+ \|Vv\|_{\Omega_3}\le C N,\qquad
+ \|Vv\|_{\Omega_3\setminus\Omega_{3/4}}\le C M e^{-6\lambda L}.
+\end{equation}
+The comparison with $N$ in the first estimate avoids an exponential
+loss in the next lemma.
+
+\begin{lemma}\label{lem:ss-jet}
+If $P^0 k=0$, for each fixed finite range of integers $j\ge0$,
+\begin{align}
+ \sum_{V\in\mathcal V}\|T^j Vw\|+\|T^j D_U w\|
+    &\le C_j N,\label{eq:ss-jet}\\
+ \|Pw\|&\le C h e^{-5\lambda L}N,\label{eq:ss-residual}\\
+ \|T^j\mathcal D w\|+\|D_Z\mathcal D w\|
+    &\le C_{j,\delta}(h/A)e^{-5\lambda L}N.\label{eq:ss-cr}
+\end{align}
+Here $D_Z\mathcal D w$ is the full matrix of derivatives.
+The constants $C_j$ in \eqref{eq:ss-jet} can be fixed before
+$q_0,\delta$ and the final shrinkage of $a$.
+\end{lemma}
+\begin{proof}
+Translate $r,U_i$ by $\zeta,\tau$, keeping $\beta$ fixed as an
+integration variable. Before cutting off, the translates of $v$
+extend holomorphically in both parameters as
+\[
+ e^{-L W(r+\zeta,B+\tau e_i)-Lq_b|\beta|^2/(\delta A)^2}
+                   k(r+\zeta,B+\tau e_i),
+\]
+with base variables suppressed. The Gaussian is constant under
+this extension. Differentiating in the base gives the translates
+of $Vv$. We use $L^2$ on either $\Omega_2$ or the transition region
+$\mathcal T=\Omega_2\setminus\Omega_1$.
+For real $|\zeta|,|\tau|\le c/8$ these translates of $\Omega_2$
+stay in $\Omega_3$, and those of $\mathcal T$ stay in
+$\Omega_3\setminus\Omega_{3/4}$. Indeed, either
+$|\beta|\ge\delta A$ is unchanged or some real block has size at
+least $c$ and retains size at least $7c/8$.
+
+The corresponding real bounds are given by \eqref{eq:ss-window}.
+On the entire bidisc the crude norm bound is
+$C(1+L)^{l/2} e^{D'/h}$ by \eqref{eq:ss-contour}. Its ratio to
+either real bound is at most $e^{D''/h}$ for large $L$, with
+$D''$ independent of $q_0,\delta,a$, since $M\ge1$,
+$N\ge M e^{-\lambda L}$ and $L\le A_{\max}/h$.
+Apply \eqref{eq:ss-lines} and \eqref{eq:ss-mixed}. The derivatives
+at zero are the real derivatives since the extensions match on
+the real square. Thus
+\[
+ \sum_{V\in\mathcal V}\|T^j Vv\|_E+\|T^jD_Uv\|_E
+ \le C_j
+ \begin{cases}
+ N & E=\Omega_2,\\
+ M e^{-6\lambda L} & E=\mathcal T.
+ \end{cases}
+\]
+The product rule for $\chi v$ gives \eqref{eq:ss-jet}. No derivative
+of the imaginary cutoff is used here.
+
+Since $Pv=0$, $Pw=[P,\chi]v$. Put $J=T-iA\phi_r$ and
+$H_X=D_X-iA\phi_X$. In \eqref{eq:ss-physical} these are the
+conjugated momenta. The only radial commutators needed are
+\[
+ [J^j,\chi]=\sum_{d=1}^j\binom jd (T^d\chi)J^{j-d}.
+\]
+In the first sum of $R^0$ these act on $rv$, with $[T,r]=-ih$.
+In $[JH_Y,\chi]v$ and $[J^j H_{U_i},\chi]v$ there remains at most
+one $D_Y$ or $D_{U_i}$ on $v$. Every term contains a derivative
+of $\chi$ in a real block, with a factor $h$ and support in
+$\mathcal T$. The coefficients of the shifted momenta and their
+fixed radial derivatives are uniformly bounded there. This gives
+$\|Pw\|\le C h M e^{-6\lambda L}$.
+
+Holomorphy gives $\mathcal D w=h(\partial_{\bar B}\chi)v$.
+The derivatives of $\partial_{\bar B}\chi$ in $r,Z$ of the
+required orders are $O_j(1/(\delta A))$. Use the transition
+estimate above, including its $\delta D_Zv$ term, for every
+entry of the matrix $D_Z\mathcal D w$. The resulting bound is
+$C_{j,\delta}(h/A) M e^{-6\lambda L}$ for the sum of norms on
+the left of \eqref{eq:ss-cr}. Division by $N$ proves both residual
+estimates. All ratios are unchanged if one omits the constant
+factor $h^{-l}$ in the measure.
+\end{proof}
+
+\section{The transverse estimate on a scaled frequency cell}
+\label{sec:scaled-CR}
+
+We keep $D_j=-ih\partial_j$, $T=D_r$, $L=A/h$ and
+$0<A\le A_{\max}$. In this section write $u=\operatorname{Re}B$
+for the scaled slope previously called $U$. Thus $B=u+i\beta$.
+All tests are smooth and compactly supported in $\Omega_2$.
+Use ordinary Lebesgue measure. Set
+\[
+ \phi_*=\frac{r^2}{(1-S)^4},\qquad
+ \phi=\phi_0+\frac{q_b|\beta|^2}{(\delta A)^2},\qquad
+ \psi=\phi_0-\phi_*,\qquad \rho=\|\psi\|_{C^{12}(\Omega_2)} .
+\]
+Here $\phi_0$ is holomorphic in $B$, as is $W$ in the preceding
+section, and $0<\delta\le q_b<1/100$. For the operator
+$P^0$ of \eqref{eq:ss-physical}, assume the coefficients in $R^0$
+are holomorphic in $B$, of size $O(\epsilon_g+h)$ through twelve
+ordinary derivatives, including in $\beta$. At $\beta=0$ their
+imaginary parts are $O(h)$ with the corresponding tangential
+derivatives. Tangential means in $S,Y,Z,r,u$ throughout.
+
+Consider the conjugated operators
+\[
+ P=e^{-L\phi}P^0e^{L\phi},\qquad
+ \mathcal D_j=e^{-L\phi}h\partial_{\bar B_j}e^{L\phi}
+       =h\partial_{\bar B_j}+\frac{i q_b\beta_j}{\delta^2 A}.
+\]
+Since $P^0$ differentiates only tangentially, $P$ is independent
+of the Gaussian part of the weight. The multiplication part of
+$\mathcal D_j$ commutes with every tangential momentum.
+In particular $[\mathcal D_j,D_{Z_i}]=0$ exactly.
+The operators using $\operatorname{Re}\phi$ instead are related
+to the present ones by the same unitary conjugation, multiplication
+by $e^{-iL\operatorname{Im}\phi_0}$.
+
+\begin{lemma}\label{lem:scaled-CR}
+Suppose $w$ satisfies
+\begin{align*}
+ \|w\|+\|D_Yw\|+\delta\|D_Zw\|&=1,\\
+ \|T^jw\|+\|T^jD_Yw\|+\delta\|T^jD_Zw\|+\|T^jD_uw\|
+   &\le C_j\qquad (0\le j\le 6),\\
+ \|\mathcal D w\|+\|D_Z\mathcal D w\|&\le C_\delta/L .
+\end{align*}
+For the ordered choices below, and all sufficiently large $L$,
+\begin{equation*}\tag{C}\label{eq:finitecell}
+                 \boxed{\frac{\|Pw\|^2}{2hA}\ge\frac1{10}.}
+\end{equation*}
+First take $c$ small by an absolute bound. Once the $C_j$ and
+$A_{\max}$ are fixed, $\rho$ must be sufficiently small by a
+bound independent of $\delta,q_b,\epsilon_g$.
+For fixed $\delta,q_b$ then take $\epsilon_g$ sufficiently small.
+The threshold for $L$ may depend on all fixed parameters.
+\end{lemma}
+
+\begin{proof}
+Write $P=U+iV$ with $U,V$ formally self-adjoint, and put
+\[
+ p=\frac{\|Pw\|^2}{2hA},\qquad
+ p_*=\frac{\|P^*w\|^2}{2hA},\qquad z=\delta\|D_Zw\|.
+\]
+We use the real part of the $L^2$ pairing, denoted by $(\, ,\, )$.
+Assume $p<1/10$. The model imaginary part forces $D_Y w$ close
+to $2w$, up to a transverse error of size $z$. The commutator
+is favorable at that frequency. To control the error we keep the
+adjoint square $p_*$ and test it against all the Cauchy--Riemann
+equations together.
+
+\subsection*{The longitudinal commutator}
+The reference operator $P_*=U_*+iV_*$ is the conjugate of the
+first three terms of \eqref{eq:ss-physical} by $e^{-L\phi_*}$,
+\[
+ U_*=D_S-TD_Y+u\cdot D_Z,\qquad
+ V_*=A(-\phi_{*,S}+\phi_{*,r}D_Y)+\beta\cdot D_Z.
+\]
+The commutator $[P_*^*,P_*]/(2hA)=i[U_*,V_*]/(hA)$ equals
+\[
+             -\phi_{*,SS}+2\phi_{*,Sr}D_Y-\phi_{*,rr}D_Y^2 .
+\]
+At the center $(S,r)=(0,1)$ this gives the form
+\[
+ Q=-20\|w\|^2+16(D_Yw,w)-2\|D_Yw\|^2 .
+\]
+The symbol $-20+16y-2y^2$ is the negative second derivative at
+zero of $(1-yt)^2/(1-t)^4$ along the characteristic with
+$Y$-frequency $y$. It equals $4$ at $y=2$. Freezing the
+coefficients here costs $O(c)$ in the form with an absolute
+constant since $\|w\|,\|D_Yw\|\le1$.
+
+We next verify the two estimates
+\begin{align}
+ |p-p_*-Q|&\le E, \label{eq:scaled-comm}\\
+ \|Vw/A-2(D_Y-2)w\|&\le 2z+E,\label{eq:scaled-V}\\
+ E&=C_{\rm abs}c+C'\rho+C_\delta(\epsilon_g+L^{-1}).\notag
+\end{align}
+Here $C'$ can depend on the fixed dimension, coefficient bounds,
+$c,A_{\max}$ and the jet constants $C_j$. It is independent of
+$\rho,\delta,q_b,\epsilon_g$ for $\rho,\epsilon_g\le1$.
+The distinction between $C'$ and $C_\delta$ is essential, since
+$\delta$ will decrease with the size of the weight perturbation.
+
+We put all coefficients to the left of the momenta.
+Conjugating replaces $D_X$ by $D_X-iA\phi_{0,X}$ in tangential
+directions. Relative to $P_*$ the correction coming from the
+weight alone is
+\begin{equation}\label{eq:scaled-weight}
+ iA(-\psi_S+\psi_rD_Y+\psi_Y T-B\cdot\psi_Z-ih\psi_{rY})
+                   + A^2\phi_{0,r}\psi_Y .
+\end{equation}
+This follows by expanding $-(T-iA\phi_{0,r})(D_Y-iA\psi_Y)$
+in that order. Its coefficients and their derivatives are
+$O(A\rho)$, also after taking the formal adjoint. Its only momenta
+are $T,D_Y$.
+
+For the conjugated spray $R^0$ and its adjoint the terms have
+the form $aXT^j$ with $X=1$ or $D_{u_i}$ and $j\le3$.
+In the contributions to $U$ and $V$ respectively, the coefficients
+with tangential derivatives have sizes
+\begin{equation}\label{eq:scaled-u-derivative}
+                  O(\epsilon_g+h),\qquad O(A\epsilon_g+h).
+\end{equation}
+Indeed moving a shifted radial momentum past a multiplier $a$
+adds $-iA\phi_{0,r}a-ih\partial_r a$, and each other shift also
+supplies an $A$. The terms without shifts or differentiated
+coefficients have the original coefficients, possibly multiplied
+by $r$. For their imaginary parts integrate a $\beta$ derivative
+from $0$ to $\beta$, using $|\beta|\le 2\delta A$ and the
+real-slice hypothesis. Reordering in the adjoint costs an $h$
+each time a derivative hits a coefficient. A $\beta$ derivative
+of either family in \eqref{eq:scaled-u-derivative} may cost
+$O(\epsilon_g+h)$.
+
+Now $p-p_*=([P^*,P]w,w)/(2hA)$. Expand $i[U,V]/(hA)$
+using the model, the weight correction and the spray.
+In each commutator of $aXT^j$ and $bX'T^{j'}$ the products
+with no differentiated coefficient cancel. Each surviving term
+has a factor $h$ and at most two nonradial momenta. If two remain,
+move one onto the other input by integration by parts, including
+the term differentiating its coefficient. The radial order is at
+most $j+j'\le6$. The separate $D_S$ differentiates only
+coefficients. The stated twelve derivatives cover forming the
+adjoints, expanding the commutators and this one integration by parts.
+
+Thus only a surviving $D_Z$ on the input can cost a factor
+$1/\delta$. In pairs involving only a model transverse momentum
+and a weight correction the exact identity is
+\[
+ [bD_{Z_i},aF]=-ih\,b(\partial_{Z_i}a)F,\qquad
+ b=u_i\ \text{or}\ \beta_i,\quad F\in\{1,T,D_Y\}.
+\]
+There is no surviving $D_Z$ in this identity. The model $V_*$
+has coefficients of size $O(A)$ with tangential derivatives,
+including $\beta_i=O(\delta A)$. It follows that all terms
+involving a weight correction and no spray cost $O(\rho)$
+after division by $hA$. For pairs involving the spray,
+\eqref{eq:scaled-u-derivative} allows the larger bound
+$C_\delta(\epsilon_g+h/A)$. This proves \eqref{eq:scaled-comm}.
+For \eqref{eq:scaled-V}, use the same coefficient estimates directly
+in $V/A$, with $\|\beta\cdot D_Zw\|/A\le2z$, and freeze
+$(\phi_{*,S},\phi_{*,r})$ at $(4,2)$.
+
+\subsection*{One transverse test}
+The calculation uses weighted $\bar\partial$ integration by parts
+as in \cite{H1}. Here the vector tested is fixed by the transport
+operator. Let $v_j=D_{Z_j}w$, $v=(v_j)_{j=1}^l$, and let
+$F=\mathcal D^*v=\sum_j\mathcal D_j^*v_j$.
+The leading term in $h^{-1}[\mathcal D,P^*]$ is the vector $D_Z$,
+since $\partial_{\bar B_j}\bar B_i=\delta_{ij}$.
+More precisely,
+\begin{equation}\label{eq:scaled-D}
+ \|h^{-1}[\mathcal D,P^*]w-v\|
+       \le C'(\rho+\epsilon_g+h).
+\end{equation}
+In fact the multiplication part of $\mathcal D$ commutes with
+$P^*$. The remaining commutator simply differentiates coefficients
+by $\partial_{\bar B}$. After separating $\bar B\cdot D_Z$ the
+model coefficients are independent of $B$. By
+\eqref{eq:scaled-weight} and \eqref{eq:scaled-u-derivative} the
+remaining differentiated terms cost $O(A\rho+\epsilon_g+h)$
+and involve only $T,D_Y,D_u$, whose required norms are bounded
+independently of $\delta$. The same argument with a $Z$ derivative
+gives $\|[P,D_{Z_j}]w\|\le C'h$.
+
+The exact scalar commutators
+$[\mathcal D_k,\mathcal D_j^*]=h q_b\delta_{kj}/(\delta^2 A)$
+give by integration by parts
+\begin{equation}\label{eq:matrix-square}
+ \|F\|^2=\frac{h q_b}{\delta^2 A}\|v\|^2+
+              \sum_{j,k}(\mathcal D_k v_j,\mathcal D_j v_k).
+\end{equation}
+The last sum is bounded in absolute value by
+$\|\mathcal D v\|^2=\|D_Z\mathcal D w\|^2\le C_\delta^2/L^2$.
+Thus the dimension contributes no extra factor to the leading
+coefficient. Moreover
+\begin{align*}
+ (P^*w,F)&=([\mathcal D,P^*]w,v)+(\mathcal D w,Pv),\\
+ (\mathcal D w,Pv)&=\sum_j (D_{Z_j}\mathcal D_j w,Pw)
+                 +\sum_j(\mathcal D_j w,[P,D_{Z_j}]w)
+                 =O_\delta(h/\sqrt L).
+\end{align*}
+Here $P$ acts componentwise and $\|Pw\|\le A/\sqrt L$ by the
+assumption on $p$, while $A/L=h$.
+
+The leading part of $2t(P^*w,F)-t^2\|F\|^2$ is maximized at
+$t=\delta^2 A/q_b$. Use this value in the square
+$\|P^*w-tF\|^2\ge0$ and divide by $2hA$. Then
+\begin{equation}\label{eq:scaled-gain}
+ p_*\ge\frac{z^2}{2q_b}
+          -C'\rho-C_\delta(\epsilon_g+L^{-1/2}) .
+\end{equation}
+Indeed the error in \eqref{eq:scaled-D} is multiplied by at most
+$\delta^2\|v\|/q_b\le1$. The squared matrix error in
+\eqref{eq:matrix-square} contributes $O_\delta(A/(hL^2))=
+O_\delta(1/L)$. These estimates remain valid as $A$ decreases to zero.
+
+\subsection*{Conclusion}
+Fix $e=1/100$. Choose $c$ first, then make $\rho$ small after
+fixing the jet bounds. For fixed $\delta,q_b$ take $\epsilon_g$
+small and $L$ large enough that the errors in
+\eqref{eq:scaled-comm}, \eqref{eq:scaled-V} and
+\eqref{eq:scaled-gain} are at most $e$ each.
+Put $a=\|w\|$, $b=\|D_Yw\|$, $d=\|D_Yw-2w\|$.
+Since $Q\ge-20(a+b)^2\ge-20$, \eqref{eq:scaled-comm} already
+gives $p_*\le21$. Hence $2iV=P-P^*$ and
+\eqref{eq:scaled-V} give, on increasing the threshold for $L$,
+\[
+ d\le z+\frac e2+\frac{\sqrt{2p}+\sqrt{2p_*}}{4\sqrt L}
+    \le z+e .
+\]
+Finally,
+\[
+ Q+\frac{17}{2}d^2
+    =\frac{a^2+b^2}{2}+\frac32\|2D_Yw-3w\|^2 .
+\]
+Using \eqref{eq:scaled-gain}, $q_b<1/100$ and $a+b+z=1$,
+we obtain
+\[
+ p\ge \frac{a^2+b^2}{2}+33z^2-2e-17e^2
+   \ge \frac16-2e-17e^2>\frac1{10}.
+\]
+This contradicts $p<1/10$ and proves \eqref{eq:finitecell}.
+\end{proof}
+
+\section{Polynomial growth and continuation}\label{sec:final}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+Use the notation of Sections~\ref{sec:shear-selection}
+and~\ref{sec:scaled-CR}. We first verify that the actual equation
+has the required bounds. Set $A_{\max}=8T_{\rm out}$. The scaled
+equation is exactly \eqref{eq:ss-physical}, since $hR=1$ and
+multiplication by $r$ precedes the radial derivatives.
+The terms from $q$ have a factor $d_0$, and those from the
+zeroth order coefficient have a factor $hd_0$. The only
+remaining coefficients come from $g$. Each coefficient of $g$
+as a polynomial in $t$ vanishes at $(x,b)=(0,0)$.
+Throughout the enlarged cell $|x|+|b|=O(\sqrt a)$, and every
+derivative of the affine change in $x,b$ costs $O(d_0)$.
+Thus the coefficients of $R^0$ through order twelve are
+$O(\sqrt a+h)$, with imaginary parts and tangential derivatives of
+those parts $O(h)$ on the real slice. For the phase we have
+$\phi_0=W$, holomorphic in $B$, and
+\[
+ \|\phi_0-\phi_*\|_{C^{12}(\Omega_2)}
+                    \le C(q_0+\sqrt a).
+\]
+This follows from the expansion of $D_0$ and its uniform separation
+from zero.
+
+The choices can therefore be made in the following order.
+Choose $c$ for the absolute errors in Lemma~\ref{lem:scaled-CR},
+then $K_0$ for Lemma~\ref{lem:ss-G}. Fix the constants $C_j$ of
+Lemma~\ref{lem:ss-jet} through $j=6$. Choose $q_0$ small enough
+for the phase error, with $q_b=q_0c^2<1/100$, and set
+$\delta=q_b/K_0$. Finally shrink $a$ so that the cells stay in the
+given complex patches and both the remaining phase error and
+the spray error meet the required bounds for this fixed $\delta$.
+Only now do we take $R_0\ge10$ large and $L_0\ge8T_{\rm out}R_0$
+sufficiently large for all the estimates.
+
+If \eqref{eq:failure} holds, Lemma~\ref{lem:ss-select} gives a box
+with $L>L_0$, $R>R_0$ and $0<A<A_{\max}$. Divide the test
+$\chi e^{-L\phi} k$ by the sum $N$ of the three norms preceding
+Lemma~\ref{lem:ss-jet}, using ordinary Lebesgue measure for all
+of them. The lower bound there ensures $N>0$.
+By \eqref{eq:ss-jet}--\eqref{eq:ss-cr}, the normalized test $w$
+satisfies the hypotheses of Lemma~\ref{lem:scaled-CR}, since
+$h/A=1/L$. The lower and upper estimates give
+\[
+ \frac1{10}\ \le\ \frac{\|Pw\|^2}{2hA}\
+       \le\ \frac{C^2}{2L}e^{-10\lambda L}.
+\]
+This is impossible for $L_0$ large. The resulting doubling bound
+for every dyadic $\kappa$ proves \eqref{eq:arc-poly-target} by
+Lemma~\ref{lem:ss-select}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onepatch}]
+For $n\ge3$, use the two charts in Section~\ref{sec:contour}.
+The transverse coordinate Hessians vanish at $p$, so $g(0,t,0)=0$.
+The contour integral \eqref{eq:arc-borel} satisfies
+\eqref{eq:arc-P} and vanishes over $s<0$. Its exponential bound
+\eqref{eq:ss-contour} follows from compactness of the fixed circle
+after shrinking the product patch. Theorem~\ref{thm:growth} gives
+the quantitative estimate \eqref{eq:arc-poly-target} for real $b$
+and $\eta$. Lemma~\ref{lem:arc-finish} now yields regularity.
+
+For $n=2$, first use analyticity to extend the one-sided tensor
+identity to the entire connected angular patch $A$ in each fibre
+over $s<0$, as at the start of Section~\ref{sec:contour}. We may now
+shrink the patch about $v_0$ without losing that identity. Take the
+product of the local base patch with an interval about zero, with
+the product metric. Near the unit vector
+$(v_0,0)$ over $(p,0)$, a product unit vector $(v,\tau)$ satisfies
+$|v|_g^2+\tau^2=1$ with $\rho=|v|_g>0$. Put
+\[
+ \widetilde u\big((x,z),(v,\tau)\big)=\rho^{m-1}u(x,v/\rho),
+ \qquad \widetilde s(x,z)=s(x),\qquad \widetilde f=\pr_M^*f .
+\]
+Along a unit-speed product geodesic $\rho$ and $\tau$ are constant
+and the projected geodesic has speed $\rho$. Hence on the product
+unit sphere bundle
+\[
+ \widetilde X\widetilde u
+   =\rho^m Xu(x,v/\rho)
+   =\ell_m\widetilde f\big((x,z),(v,\tau)\big).
+\]
+In the first slope chart with additional slope $\tau/v^y$ the
+weighted expression for $\widetilde u$ equals $W(x,v^s/v^y)$,
+independently of that slope. Angular analyticity follows.
+For $m\ge1$ the one-sided identity lifts fibre by fibre to
+$\widetilde u=\ell_{m-1}(\pr_M^*a)$ on the product patch. For $m=0$
+the lift is zero on this side. The lifted defining function still
+has nonzero differential and annihilates $(v_0,0)$ at $(p,0)$.
+Apply the three-dimensional result with the fibrewise agreement
+hypothesis and restrict to $z=\tau=0$. For $m\ge1$ the pullback
+of the resulting smooth tensor to the surface represents $u$ near
+$(p,v_0)$. For $m=0$ the restriction gives local vanishing.
+\end{proof}
+
+\subsection*{Passage to square-integrable tensors}
+\begin{corollary}\label{cor:l2}
+Let $(M,g)$ be a compact simple manifold as in Theorem~\ref{thm:result}. Then
+\[
+ \ker\big(I_m|_{L^2(S^m(T^*M))}\big)
+    =d^s H^1_0(S^{m-1}(T^*M))\qquad (m\ge1).
+\]
+The scalar kernel on $L^2(M)$ is zero.
+\end{corollary}
+\begin{proof}
+Use the flux measure $d\mu=\langle \nu(x),v\rangle_g\,d\Sigma^{2n-2}$
+on $\partial_+SM$, with $d\Sigma^{2n-2}$ induced by the Sasaki metric.
+Cauchy--Schwarz and Santal\'o's formula \cite[Proposition~3.6.6]{GIP}
+give
+\[
+ \|I_m f\|_{L^2(\partial_+SM,d\mu)}^2
+    \le \|\tau\|_\infty\|\ell_m f\|_{L^2(SM)}^2
+    \le C\|f\|_{L^2}^2 .
+\]
+The transform kills $d^s H^1_0$ by approximation, since integrating
+a potential along a geodesic gives the difference of the endpoint
+values of $\ell_{m-1}$ applied to its primitive.
+
+Conversely let $I_m f=0$. For $m\ge1$ take the orthogonal Dirichlet
+decomposition $f=f^s+d^s b$, with $b\in H^1_0$ and $\delta^s f^s=0$
+in the sense of distributions. For completeness, the principal symbol
+of $d^s$ at $\xi\ne0$ acts by multiplication by $i\xi(v)$ on the
+associated homogeneous polynomials, hence is injective. Thus
+$\delta^s d^s$ is strongly elliptic. Its Dirichlet kernel consists
+of smooth tensors $b$ with $d^s b=0$, by elliptic regularity
+and integration by parts. Along the geodesic flow $\ell_{m-1}b$
+is then constant and zero by the endpoint condition, so $b=0$.
+G{\aa}rding's inequality and compactness of $H^1_0\hookrightarrow L^2$
+give $\|b\|_{H^1}\le C\|d^s b\|_{L^2}$. The range is closed,
+proving the stated decomposition. For $m=0$ take $f^s=f$ directly.
+
+Now $I_m f^s=0$. The incoming flux convention and the outgoing
+convention of \cite{SSU} give the same kernel. Reversing a
+geodesic contributes the factor $(-1)^m$, and flux and smooth
+boundary densities have the same null sets off the glancing
+hypersurface, itself null. The identifications pass from smooth
+data to $L^2$ by the boundedness above and \cite[(1.4)]{SSU}.
+The regularity theorem of Sharafutdinov, Skokan
+and Uhlmann \cite[Theorem 1.1]{SSU} applies to every rank and gives
+$f^s\in C^\infty$ up to the boundary. Its ray transform is continuous
+on strictly incoming vectors, where the flux measure has positive
+density. Hence $I_m f^s$ vanishes everywhere there. At glancing
+vectors the integration interval has length zero. Theorem~\ref{thm:result}
+now gives $f^s=0$.
+\end{proof}
+
+\section{The Lean formalization}\label{sec:formal}
+
+The \texttt{LocalAB} archive contains separate proofs of
+Theorems~\ref{thm:angular} and~\ref{thm:onepatch}. The \texttt{Ranks}
+archive treats the global problem on the ball. Both use the namespace
+\texttt{OnePatch.Physical.Geometry.Contour}.
+
+The rank determines the boundary projection, the number
+$\lfloor m/2\rfloor+1$ of slope Laplacians, the zeroth order spray
+term and the first Taylor coefficient retained by \eqref{eq:arc-borel}.
+The differential order in \eqref{eq:arc-P} is independent of $m$.
+The scalar test in \eqref{eq:matrix-square} keeps the same leading
+coefficient in all dimensions. Other constants may depend on $m$ and $n$.
+
+\subsection*{The two local theorems}
+For a smooth metric on an open set in $\R^n$, $n\ge2$, Lean
+constructs a smooth orthonormal frame and writes $X$ in stereographic
+coordinates on the model sphere. Such charts cover all unit vectors.
+The tensor evaluations use the velocity of the base curve.
+
+In \texttt{ABMetric.lean} the declarations belong to \texttt{LocalAtlas}.
+For $m=k+1$ with $k\ge0$ they are \texttt{theoremA} and
+\texttt{theoremB}. For $m=0$ they are \texttt{theoremA\_scalar} and
+\texttt{theoremB\_scalar}.
+
+For positive rank the estimate in Section~\ref{sec:arc-isolated}
+gives the joint extension of $W$ in slope coordinates
+(\texttt{KMark.lean}). The recurrence \eqref{eq:ai-step} and the
+induction giving \eqref{eq:ai-input} are in \texttt{KRatio.lean}
+and \texttt{KDecay.lean}. To recover $u$ we use
+\[
+                 u(x,v)=(v^0)^k W(x,v'/v^0).
+\]
+Since $v^0=1$ at the mark, this change of variables preserves
+joint smoothness and holomorphy in the fibre variables on a smaller
+common ball. This proves Theorem~\ref{thm:angular} in the original
+angular coordinates.
+
+The proof of Theorem~\ref{thm:onepatch} starts with the given extension
+of $u$. First, analyticity propagates the one-sided tensor identity
+across the entire connected angular patch. Interpolation as in
+Section~\ref{sec:contour} gives a smooth tensor $a$ for which
+$u-\ell_k a$ vanishes on that side. Subtraction preserves the joint
+extension. We can therefore pass to the slopes adapted to $s$ and
+apply the continuation argument directly to the difference.
+This uses no regularity along the punctured orbit.
+The files \texttt{ABForward.lean} and \texttt{ABBackward.lean}
+justify the two changes of angular coordinates. The stronger
+version following Theorem~\ref{thm:onepatch} is in
+\texttt{ABPatch.lean}.
+
+For functions, $\ell_2(fg)=\ell_0f$ on $SM$, so rank two gives
+Theorem~\ref{thm:angular}. For Theorem~\ref{thm:onepatch}, rank two
+first gives $u=\ell_1 a$ near the mark. The square $u^2$
+extends holomorphically on the same angular ball and vanishes
+wherever $u$ vanishes. Applying rank one to $X(u^2)=\ell_1(2fa)$
+near the mark gives $u^2=\ell_0 b$ locally.
+For each nearby $x$ the identity $a_x(v)^2=b(x)$ extends from an
+open set to all of $S_xM$. Taking a unit vector in the kernel of
+$a_x$ gives $b(x)=0$. Thus $u=0$ near the mark.
+
+\subsection*{The global theorem in ball coordinates}
+Let $B$ be the open unit ball in an $n$-dimensional real inner product
+space, $n\ge3$. The global proof starts with a smooth
+Riemannian metric on an open neighborhood of $\overline B$. It assumes
+strict convexity of $\partial B$, escape in both time directions and
+nonsingularity of the exponential differential along each nontrivial
+geodesic segment in $\overline B$, including its endpoints.
+All three assumptions concern the original ball. The proof constructs
+an orthonormal frame, the geodesic flow, a suitable enlargement and
+the coordinates on the space of rays.
+
+For a smooth real symmetric tensor on this ball, given by coefficients
+smooth on the same neighborhood, the data are the integrals along
+all unit-speed geodesics with both endpoints on $\partial B$ and
+interior in $B$. The integrand evaluates the original tensor on the
+velocity of the base curve. In the potential equation both tensors
+are expressed in the constructed orthonormal frame. The divergence
+condition is the vanishing of the contraction of the derivative
+index with the first tensor index of $\nabla f$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\texttt{I}\textsubscript{m}\texttt{\_kernel\_of\_dim\_ge\_three}
+ & Kernel equivalence in Theorem~\ref{thm:result} ($m\ge1$) \\
+\texttt{I}\textsubscript{m}\texttt{\_injective\_of\_dim\_ge\_three}
+ & Solenoidal injectivity ($m\ge1$) \\
+\texttt{I}\textsubscript{0}\texttt{\_injective\_of\_dim\_ge\_three}
+ & Injectivity on functions
+\end{tabular}
+\end{center}
+The corresponding files are \texttt{KConverse.lean},
+\texttt{KSolenoidal.lean} and \texttt{KScalar.lean}. The last uses
+the scalar reduction of Section~\ref{sec:rs-contact}.
+
+The global proof uses a variant of the continuation step
+(\texttt{KOneSide.lean}). For $m=k+1$, Theorem~\ref{thm:rs-contact}
+gives regularity along the punctured trajectory. Subtracting the
+interpolating tensor $\ell_k a$ preserves this regularity. Thus
+Theorem~\ref{thm:angular} applies again to the difference in the
+coordinates adapted to $s$.
+
+In each distribution \texttt{Verification/} contains the statements,
+the Lean~4.19.0 kernel replay log and the dependency audit.
+The only axioms used are propositional extensionality, classical
+choice and quotient soundness. \texttt{LocalAB} also records the
+dependencies of Theorems~\ref{thm:angular} and~\ref{thm:onepatch}
+separately.
+
+\subsection*{Passage to a simple manifold}
+For $n\ge3$ choose a diffeomorphism $\Phi\colon\overline B\to M$ by
+\cite[Proposition~3.8.5]{GIP}. Extend the coefficients of $\Phi^*g$
+and $\Phi^*f$ across the boundary using local smooth extensions and
+a partition of unity. Compactness allows us to shrink the neighborhood
+so that the metric remains positive definite. On $\overline B$ the
+map $\Phi$ is an isometry for the pullback metric. It identifies the
+chords, their integrals and the Jacobi fields along them, preserves
+strict convexity and intertwines the Levi-Civita connections. In particular
+\[
+ d^s_{\Phi^*g}(\Phi^*a)=\Phi^*(d^s_g a),\qquad
+ \delta^s_{\Phi^*g}(\Phi^*f)=\Phi^*(\delta^s_g f).
+\]
+A potential obtained on the ball therefore transfers to $M$ by
+pullback under $\Phi^{-1}$, with its zero boundary value preserved.
+The passage to a chart, the extension across the boundary and
+Corollary~\ref{cor:l2} lie outside the formalization. The local
+proofs in Lean include $n=2$ directly. The product construction in
+Section~\ref{sec:final} and the global theorem for surfaces are not
+part of the certificates.
+
+\begin{thebibliography}{MST}
+\raggedright
+\bibitem[GIP]{GIP} G.~P. Paternain, M.~Salo and G.~Uhlmann,
+\href{https://doi.org/10.1017/9781009039901}{\emph{Geometric Inverse Problems, with Emphasis on Two Dimensions}},
+Cambridge University Press, 2023.
+\bibitem[H1]{H1} L.~H\"ormander,
+\href{https://doi.org/10.1007/BF02391775}{\emph{$L^2$ estimates and existence theorems for the $\bar\partial$ operator}},
+Acta Math. \textbf{113} (1965), 89--152.
+\bibitem[H2]{H2} L.~H\"ormander,
+\href{https://doi.org/10.1007/978-3-642-61497-2}{\emph{The Analysis of Linear Partial Differential Operators I}},
+Distribution Theory and Fourier Analysis, Springer, 2003.
+\bibitem[KS]{KS} V.~P. Krishnan and P.~Stefanov,
+\href{https://doi.org/10.3934/ipi.2009.3.453}{\emph{A support theorem for the geodesic ray transform of symmetric tensor fields}},
+Inverse Probl. Imaging \textbf{3} (2009), 453--464.
+\bibitem[LL]{LL} C.~Laurent and M.~L\'eautaud,
+\href{https://arxiv.org/abs/1506.04254}{\emph{Quantitative unique continuation for operators with partially analytic coefficients. Application to approximate control for waves}},
+J. Eur. Math. Soc. \textbf{21} (2019), 957--1069.
+\bibitem[Ma]{Ma} A.~Martineau,
+\href{https://numdam.org/item/SLS_1959-1960__4__A20_0/}{\emph{Supports d'une fonctionnelle analytique et croissance de sa transform\'ee de Fourier--Borel}},
+S\'eminaire Schwartz \textbf{4} (1959--60), expos\'e 20.
+\bibitem[MST]{MST} M.~Mazzucchelli, M.~Salo and L.~Tzou,
+\href{https://arxiv.org/abs/2306.05906}{\emph{A general support theorem for analytic double fibration transforms}},
+arXiv:2306.05906.
+\bibitem[Po]{Po} G.~P\'olya,
+\href{https://doi.org/10.1007/BF01180553}{\emph{Untersuchungen \"uber L\"ucken und Singularit\"aten von Potenzreihen}},
+Math. Z. \textbf{29} (1929), 549--640.
+\bibitem[PS]{PS} G.~P. Paternain and M.~Salo,
+\href{https://arxiv.org/abs/1805.02163}{\emph{Carleman estimates for geodesic X-ray transforms}},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{56} (2023), 1339--1380.
+\bibitem[PSU]{PSU} G.~P. Paternain, M.~Salo and G.~Uhlmann,
+\href{https://arxiv.org/abs/1109.0505}{\emph{Tensor tomography on surfaces}},
+Invent. Math. \textbf{193} (2013), 229--247.
+\bibitem[SSU]{SSU} V.~Sharafutdinov, M.~Skokan and G.~Uhlmann,
+\href{https://sites.math.washington.edu/~gunther/Papers/ghosts.pdf}{\emph{Regularity of ghosts in tensor tomography}},
+J. Geom. Anal. \textbf{15} (2005), 499--542.
+\bibitem[SU]{SU} P.~Stefanov and G.~Uhlmann,
+\href{https://arxiv.org/abs/math/0408075}{\emph{Boundary rigidity and stability for generic simple metrics}},
+J. Amer. Math. Soc. \textbf{18} (2005), 975--1003.
+\bibitem[SUV]{SUV} P.~Stefanov, G.~Uhlmann and A.~Vasy,
+\href{https://doi.org/10.1007/s11854-018-0058-3}{\emph{Inverting the local geodesic X-ray transform on tensors}},
+J. Anal. Math. \textbf{136} (2018), 151--208.
+\bibitem[Ta]{Ta} D.~Tataru,
+\href{https://doi.org/10.1016/S0021-7824(99)00016-1}{\emph{Unique continuation for operators with partially analytic coefficients}},
+J. Math. Pures Appl. \textbf{78} (1999), 505--521.
+\end{thebibliography}
+\end{document}

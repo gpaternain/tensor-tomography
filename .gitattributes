@@ -1,0 +1,4 @@
+# Keep the archived sources and verification records byte-for-byte reproducible.
+* -text
+*.zip binary
+*.pdf binary

@@ -1,0 +1,14 @@
+.DS_Store
+*.aux
+*.synctex.gz
+*.out
+*.fls
+*.fdb_latexmk
+*.olean
+*.ilean
+*.pyc
+__pycache__/
+.lake/
+/LocalAB/Certificates/
+/TT-clean-990/
+/one_patch_full_v2.log
