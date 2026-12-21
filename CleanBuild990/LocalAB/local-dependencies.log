@@ -1,0 +1,13 @@
+PASS OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremA
+PASS OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremA_scalar
+Required [FrameTransport.tensor_joint_at_mark, ContactChart.Adapted.angular_germ]
+Excluded [FrameTransport.weighted_extension, FrameTransport.tensor_contact_of_extension, FrameTransport.tensor_cross_of_extension, FrameTransport.tensor_cross, FrameTransport.tensor_contact, Iₘ_kernel_of_dim_ge_three, Iₘ_injective_of_dim_ge_three, I₀_injective_of_dim_ge_three]
+PASS OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB
+PASS OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar
+PASS OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_fibre
+PASS OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar_fibre
+PASS OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_patch
+PASS OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar_patch
+Required [FrameTransport.weighted_extension, FrameTransport.tensor_contact_of_extension, FrameTransport.tensor_cross_of_extension]
+Excluded [FrameTransport.tensor_joint_at_mark, ContactChart.Adapted.angular_germ, FrameTransport.tensor_cross, FrameTransport.tensor_contact, Iₘ_kernel_of_dim_ge_three, Iₘ_injective_of_dim_ge_three, I₀_injective_of_dim_ge_three]
+PASS. Local proof dependencies verified.

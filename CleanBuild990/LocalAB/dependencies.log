@@ -1,0 +1,5 @@
+Modules inspected 990
+Safe entries inspected 11940
+Public entries in new modules 90
+Axioms #[propext, Quot.sound, Classical.choice]
+PASS. All project dependencies checked.

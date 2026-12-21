@@ -1,0 +1,113 @@
+Module ABComplexify
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.radius_pos' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.extend' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.norm_monomial' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.basisVector.eq_1' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.monomial.eq_1' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.series' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.monomial' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.extend.eq_1' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.norm_extend' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.basisVector' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AnalyticGerm.restrict' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.real_analytic_complex_germ' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABDefs
+'OnePatch.Physical.Geometry.Contour.Mixed' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AngularBall' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABAnalytic
+'OnePatch.Physical.Geometry.Contour.analytic_norm_nonzero' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.of_analytic' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABMixed
+'OnePatch.Physical.Geometry.Contour.Mixed.mul' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.const' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.inv' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.congr' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.sum' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.mixed_real_cont' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.base' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.MixedMap' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.sub' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.add' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.pow' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABSlope
+'OnePatch.Physical.Geometry.Contour.Mixed.singleExtension' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.JointChart.toMixed' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.toJoint' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABSlopePatch
+'OnePatch.Physical.Geometry.Contour.Mixed.analyticAt' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AngularBall.analytic' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AngularBall.smooth' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABSlopeGerm
+'OnePatch.Physical.Geometry.Contour.Mixed.smooth' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.VelocityChart.radial_smooth' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.ball' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AngularBall.mixed' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABPull
+'OnePatch.Physical.Geometry.Contour.Mixed.pull' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.MixedMap.post' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.MixedMap.linear' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.MixedMap.of_analytic' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.MixedMap.smul' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.MixedMap.analytic_comp' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.MixedMap.apply_smooth' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABTensor
+'OnePatch.Physical.Geometry.Contour.VelocityChart.tensorTrace.eq_1' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.Mixed.tensor_trace' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABForward
+'OnePatch.Physical.Geometry.Contour.ContactChart.Adapted.angular_germ' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.ContactChart.frame_smooth' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABBackward
+'OnePatch.Physical.Geometry.Contour.FrameTransport.weighted_extension' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ContinuationFromExtension
+'OnePatch.Physical.Geometry.Contour.FrameTransport.tensor_cross_of_extension' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.FrameTransport.tensor_contact_of_extension' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABPositive
+'OnePatch.Physical.Geometry.Contour.FrameTransport.theoremA' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.FrameTransport.theoremB' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ScalarGerms
+'OnePatch.Physical.Geometry.Contour.scalar_zero_of_regular_pair' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.FrameTransport.scalar_local_joint' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.one_form_zero_of_square_germ' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABScalarReduction
+'OnePatch.Physical.Geometry.Contour.VelocityChart.regular_of_zero' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.FrameTransport.scalar_as_two' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.FrameTransport.scalar_square_as_one' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABScalar
+'OnePatch.Physical.Geometry.Contour.FrameTransport.theoremA_scalar' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AngularBall.sq' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.FrameTransport.theoremB_scalar' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABAtlas
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.transport' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.coordEquiv' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.chart_analytic' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.Coordinates' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.chart' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.chart_covers' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABAtlasMetric
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.transport_smooth' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.metric_coordinates' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.transport_lift' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.levi_smooth' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABAtlasRegular
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.field_base' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.TensorGerm' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.field' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.tensor_germ_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.source_in_frame' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.unit_speed' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABMetric
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremA' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremA_scalar' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABWeakSide
+'OnePatch.Physical.Geometry.Contour.AngularBall.tensor_side' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.AngularBall.zero_side' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABLocal
+'OnePatch.Physical.Geometry.Contour.Mixed.change_frame' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar_fibre' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_fibre' depends on axioms: [propext, Quot.sound, Classical.choice]
+Module ABPatch
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_patch' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar_patch' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OnePatch.Physical.Geometry.Contour.extension_on_patch' depends on axioms: [propext, Quot.sound, Classical.choice]
