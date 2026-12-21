@@ -1,0 +1,27 @@
+Archive hashes verified.
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+CleanBuildReview.rankTwoKernel {U : Set E} {A : E → E →L[ℝ] E →L[ℝ] ℝ} (ho : IsOpen U) (hu : closedBall 0 1 ⊆ U)
+  (hA : SimpleMetric A U) (f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ) (hf : ContDiffOn ℝ ∞ f U)
+  (hs : ∀ x ∈ ball 0 1, Polarization.Symmetric (f x)) :
+  (∀ (z : E × E) (t : ℝ),
+      BoundaryChord A U z t →
+        let γ := fun r => (metricFlow A U (r, z)).1;
+        (∫ (r : ℝ) in 0 ..t, (f (γ r)) fun x => deriv γ r) = 0) ↔
+    ∃ a,
+      (∀ (x : E), Polarization.Symmetric (a x)) ∧
+        ContDiff ℝ ∞ a ∧
+          (∀ x ∈ sphere 0 1, a x = 0) ∧
+            Set.EqOn (tensorInFrame (metricFrame A U) f) (Covariant.ds (leviFrame (metricFrame A U)) a) (ball 0 1)
+CleanBuildReview.rankTwoSolenoidal {U : Set E} {A : E → E →L[ℝ] E →L[ℝ] ℝ} (ho : IsOpen U) (hu : closedBall 0 1 ⊆ U)
+  (hA : SimpleMetric A U) (f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ) (hf : ContDiffOn ℝ ∞ f U)
+  (hs : ∀ x ∈ ball 0 1, Polarization.Symmetric (f x)) (hsol : tensorSolenoidal A U f)
+  (hz :
+    ∀ (z : E × E) (t : ℝ),
+      BoundaryChord A U z t →
+        let γ := fun r => (metricFlow A U (r, z)).1;
+        (∫ (r : ℝ) in 0 ..t, (f (γ r)) fun x => deriv γ r) = 0)
+  (x : E) : x ∈ closedBall 0 1 → f x = 0
+'CleanBuildReview.rankTwoKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CleanBuildReview.rankTwoSolenoidal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Both specializations compiled.
