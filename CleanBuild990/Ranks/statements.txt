@@ -1,0 +1,518 @@
+OnePatch.Physical.Geometry.Contour.Iₘ_kernel_of_dim_ge_three {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {k : ℕ} {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E}
+  {F : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} (dim : 3 ≤ Module.finrank ℝ E) (ho : IsOpen U)
+  (hu : Metric.closedBall 0 1 ⊆ U) (hA : SimpleMetric A U) (hf : ContDiffOn ℝ (↑⊤) F U)
+  (hs : ∀ x ∈ Metric.ball 0 1, OnePatch.Polarization.Symmetric (F x)) :
+  (∀ (z : E × E) (T : ℝ), BoundaryChord A U z T → Iₘ A U F z T = 0) ↔
+    ∃ a,
+      (∀ (x : E), OnePatch.Polarization.Symmetric (a x)) ∧
+        ContDiff ℝ (↑⊤) a ∧
+          (∀ x ∈ Metric.sphere 0 1, a x = 0) ∧
+            Set.EqOn (tensorInFrame (metricFrame A U) F) (OnePatch.Covariant.ds (leviFrame (metricFrame A U)) a)
+              (Metric.ball 0 1)
+OnePatch.Physical.Geometry.Contour.Iₘ_injective_of_dim_ge_three {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {k : ℕ} {U : Set E}
+  {F : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} {A : E → E →L[ℝ] E →L[ℝ] ℝ} (dim : 3 ≤ Module.finrank ℝ E)
+  (ho : IsOpen U) (hu : Metric.closedBall 0 1 ⊆ U) (hA : SimpleMetric A U) (hf : ContDiffOn ℝ (↑⊤) F U)
+  (hs : ∀ x ∈ Metric.ball 0 1, OnePatch.Polarization.Symmetric (F x)) (sol : tensorSolenoidal A U F)
+  (hz : ∀ (z : E × E) (T : ℝ), BoundaryChord A U z T → Iₘ A U F z T = 0) (x : E) : x ∈ Metric.closedBall 0 1 → F x = 0
+'OnePatch.Physical.Geometry.Contour.Iₘ_kernel_of_dim_ge_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OnePatch.Physical.Geometry.Contour.Iₘ_injective_of_dim_ge_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OnePatch.Physical.Geometry.Contour.I₀_injective_of_dim_ge_three {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} {f : E → ℝ}
+  (dim : 3 ≤ Module.finrank ℝ E) (ho : IsOpen U) (hu : Metric.closedBall 0 1 ⊆ U) (hA : SimpleMetric A U)
+  (hf : ContDiffOn ℝ (↑⊤) f U) (hz : ∀ (z : E × E) (T : ℝ), BoundaryChord A U z T → I₀ A U f z T = 0) (x : E) :
+  x ∈ Metric.closedBall 0 1 → f x = 0
+'OnePatch.Physical.Geometry.Contour.I₀_injective_of_dim_ge_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def OnePatch.Physical.Geometry.Contour.I₀ : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] → (E → E →L[ℝ] E →L[ℝ] ℝ) → Set E → (E → ℝ) → E × E → ℝ → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] A U f z T =>
+  ∫ (t : ℝ) in 0 ..T, f (metricFlow A U (t, z)).1
+def OnePatch.Physical.Geometry.Contour.Iₘ : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        {m : ℕ} → (E → E →L[ℝ] E →L[ℝ] ℝ) → Set E → (E → ContinuousMultilinearMap ℝ (fun i => E) ℝ) → E × E → ℝ → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {m} A U F z T =>
+  let c := fun t => (metricFlow A U (t, z)).1;
+  ∫ (t : ℝ) in 0 ..T, OnePatch.Boundary.diag (F (c t)) (deriv c t)
+def OnePatch.Physical.Geometry.Contour.BoundaryChord : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] → (E → E →L[ℝ] E →L[ℝ] ℝ) → Set E → E × E → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] A U z T =>
+  z.1 ∈ Metric.sphere 0 1 ∧
+    ‖z.2‖ = 1 ∧
+      0 < T ∧
+        (metricFlow A U (T, z)).1 ∈ Metric.sphere 0 1 ∧ ∀ t ∈ Set.Ioo 0 T, (metricFlow A U (t, z)).1 ∈ Metric.ball 0 1
+def OnePatch.Boundary.diag : {V : Type} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {F : Type} →
+        [inst_2 : NormedAddCommGroup F] →
+          [inst_3 : NormedSpace ℝ F] → {m : ℕ} → ContinuousMultilinearMap ℝ (fun i => V) F → V → F :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] {F} [NormedAddCommGroup F] [NormedSpace ℝ F] {m} P v => P fun x => v
+def OnePatch.Polarization.Symmetric : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] → {m : ℕ} → ContinuousMultilinearMap ℝ (fun i => E) ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {m} A => ∀ (u : Fin m → E) (σ : Equiv.Perm (Fin m)), A (u ∘ ⇑σ) = A u
+def OnePatch.Physical.Geometry.Contour.tensorInFrame : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {m : ℕ} →
+        (E → E →L[ℝ] E) →
+          (E → ContinuousMultilinearMap ℝ (fun i => E) ℝ) → E → ContinuousMultilinearMap ℝ (fun x => E) ℝ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {m} σ F x => (F x).compContinuousLinearMap fun x_1 => σ x
+def OnePatch.Physical.Geometry.Contour.tensorSolenoidal : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        {k : ℕ} → (E → E →L[ℝ] E →L[ℝ] ℝ) → Set E → (E → ContinuousMultilinearMap ℝ (fun i => E) ℝ) → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {k} A U F =>
+  OnePatch.AllRanks.CovariantSolenoidal (stdOrthonormalBasis ℝ E) (leviFrame (metricFrame A U))
+    (tensorInFrame (metricFrame A U) F) (Metric.ball 0 1)
+def OnePatch.AllRanks.CovariantSolenoidal : {E ι : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : Fintype ι] →
+        OrthonormalBasis ι ℝ E →
+          {k : ℕ} →
+            [inst_3 : FiniteDimensional ℝ E] →
+              Frame E → (E → ContinuousMultilinearMap ℝ (fun i => E) ℝ) → Set E → Prop :=
+fun {E ι} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fintype ι] e {k} [FiniteDimensional ℝ E] g f O =>
+  ∀ x ∈ O, ∀ (j : Fin k → ι), ∑ i, (OnePatch.Covariant.nabla g f x) (Fin.cons (e i) (Fin.cons (e i) (⇑e ∘ j))) = 0
+def OnePatch.Covariant.nabla : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {j : ℕ} →
+        [inst_2 : FiniteDimensional ℝ E] →
+          Frame E → (E → OnePatch.Covariant.T E j) → E → OnePatch.Covariant.T E (j + 1) :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {j} [FiniteDimensional ℝ E] g a x =>
+  ((fderiv ℝ a x).comp (g.σ x) -
+      ∑ i, LinearMap.toContinuousLinearMap (OnePatch.Covariant.slot (a x) i (g.Γ x))).uncurryLeft
+OnePatch.Covariant.formula {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {j : ℕ} [FiniteDimensional ℝ E]
+  (g : Frame E) (a : E → OnePatch.Covariant.T E j) (x : E) (y : Fin (j + 1) → E) :
+  (OnePatch.Covariant.nabla g a x) y =
+    ((fderiv ℝ a x) ((g.σ x) (y 0))) (Fin.tail y) -
+      ∑ i, (a x) (Function.update (Fin.tail y) i (((g.Γ x) (y 0)) (Fin.tail y i)))
+def OnePatch.Covariant.ds : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {j : ℕ} →
+        [inst_2 : FiniteDimensional ℝ E] →
+          Frame E → (E → OnePatch.Covariant.T E j) → E → OnePatch.Covariant.T E (j + 1) :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {j} [FiniteDimensional ℝ E] g a x =>
+  OnePatch.Symmetrize.average (OnePatch.Covariant.nabla g a x)
+def OnePatch.Symmetrize.average : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {j : ℕ} → ContinuousMultilinearMap ℝ (fun i => E) ℝ →ₗ[ℝ] ContinuousMultilinearMap ℝ (fun i => E) ℝ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {j} =>
+  (↑(Fintype.card (Equiv.Perm (Fin j))))⁻¹ • ∑ σ, OnePatch.Symmetrize.permute σ
+structure OnePatch.Physical.Geometry.Contour.SmoothMetric {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (A : E → E →L[ℝ] E →L[ℝ] ℝ) (U : Set E) : Prop
+number of parameters: 5
+fields:
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.smooth : ContDiffOn ℝ (↑⊤) A U
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.symmetric : ∀ x ∈ U, ∀ (v w : E), ((A x) v) w = ((A x) w) v
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.positive : ∀ x ∈ U, ∀ (v : E), v ≠ 0 → 0 < ((A x) v) v
+constructor:
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.mk {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} (smooth : ContDiffOn ℝ (↑⊤) A U)
+    (symmetric : ∀ x ∈ U, ∀ (v w : E), ((A x) v) w = ((A x) w) v)
+    (positive : ∀ x ∈ U, ∀ (v : E), v ≠ 0 → 0 < ((A x) v) v) : SmoothMetric A U
+structure OnePatch.Physical.Geometry.Contour.SimpleMetric {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (A : E → E →L[ℝ] E →L[ℝ] ℝ) (U : Set E) : Prop
+number of parameters: 6
+parents:
+  OnePatch.Physical.Geometry.Contour.SimpleMetric.toSmoothMetric : SmoothMetric A U
+fields:
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.smooth : ContDiffOn ℝ (↑⊤) A U
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.symmetric : ∀ x ∈ U, ∀ (v w : E), ((A x) v) w = ((A x) w) v
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.positive : ∀ x ∈ U, ∀ (v : E), v ≠ 0 → 0 < ((A x) v) v
+  OnePatch.Physical.Geometry.Contour.SimpleMetric.strict : ∀ (z : E × E),
+      z.1 ∈ Metric.sphere 0 1 →
+        ‖z.2‖ = 1 →
+          along (leviFrame (metricFrame A U)) ballFunction z = 0 →
+            0 <
+              (fderiv ℝ (along (leviFrame (metricFrame A U)) ballFunction) z)
+                (geodesicField (leviFrame (metricFrame A U)) z)
+  OnePatch.Physical.Geometry.Contour.SimpleMetric.escape : Escapes (metricFlow A U)
+  OnePatch.Physical.Geometry.Contour.SimpleMetric.regular : ClosedNoConjugate (metricFlow A U)
+constructor:
+  OnePatch.Physical.Geometry.Contour.SimpleMetric.mk {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} (toSmoothMetric : SmoothMetric A U)
+    (strict :
+      ∀ (z : E × E),
+        z.1 ∈ Metric.sphere 0 1 →
+          ‖z.2‖ = 1 →
+            along (leviFrame (metricFrame A U)) ballFunction z = 0 →
+              0 <
+                (fderiv ℝ (along (leviFrame (metricFrame A U)) ballFunction) z)
+                  (geodesicField (leviFrame (metricFrame A U)) z))
+    (escape : Escapes (metricFlow A U)) (regular : ClosedNoConjugate (metricFlow A U)) : SimpleMetric A U
+field notation resolution order:
+  OnePatch.Physical.Geometry.Contour.SimpleMetric, OnePatch.Physical.Geometry.Contour.SmoothMetric
+def OnePatch.Physical.Geometry.Contour.RayBall.Escapes : {E : Type} →
+  [inst : NormedAddCommGroup E] → (ℝ × E × E → E × E) → Prop :=
+fun {E} [NormedAddCommGroup E] φ =>
+  ∀ (z : E × E),
+    z.1 ∈ Metric.closedBall 0 1 → ‖z.2‖ = 1 → ∃ a b, a < 0 ∧ 0 < b ∧ 1 < ‖(φ (a, z)).1‖ ∧ 1 < ‖(φ (b, z)).1‖
+def OnePatch.Physical.Geometry.Contour.RayBall.ClosedNoConjugate : {E : Type} →
+  [inst : NormedAddCommGroup E] → [inst : InnerProductSpace ℝ E] → (ℝ × E × E → E × E) → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] φ =>
+  ∀ (z : E × E),
+    z.1 ∈ Metric.closedBall 0 1 →
+      ‖z.2‖ = 1 →
+        ∀ (t : ℝ),
+          0 < t →
+            (∀ s ∈ Set.Icc 0 t, (φ (s, z)).1 ∈ Metric.closedBall 0 1) →
+              (fderiv ℝ (expFlow φ z.1) (t • z.2)).IsInvertible
+def OnePatch.Physical.Geometry.Contour.expFlow : {E : Type} →
+  [inst : NormedAddCommGroup E] → [inst : InnerProductSpace ℝ E] → (ℝ × E × E → E × E) → E → E → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] φ x w => (φ (‖w‖, x, ‖w‖⁻¹ • w)).1
+def OnePatch.Physical.Geometry.Contour.ballFunction : {E : Type} → [inst : NormedAddCommGroup E] → E → ℝ :=
+fun {E} [NormedAddCommGroup E] x => ‖x‖ ^ 2 - 1
+def OnePatch.Physical.Geometry.Contour.Glancing.along : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : InnerProductSpace ℝ V] → Frame V → (V → ℝ) → V × V → ℝ :=
+fun {V} [NormedAddCommGroup V] [InnerProductSpace ℝ V] g ρ z => (fderiv ℝ ρ z.1) ((g.σ z.1) z.2)
+def OnePatch.Physical.Geometry.Contour.Glancing.geodesicField : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : InnerProductSpace ℝ V] → Frame V → V × V → V × V :=
+fun {V} [NormedAddCommGroup V] [InnerProductSpace ℝ V] g z => ((g.σ z.1) z.2, -((g.Γ z.1) z.2) z.2)
+def OnePatch.Physical.Geometry.Contour.metricFrame : {E : Type} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℝ E] → (E → E →L[ℝ] E →L[ℝ] ℝ) → Set E → E → E →L[ℝ] E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] A U =>
+  Classical.epsilon fun σ =>
+    ContDiffOn ℝ (↑⊤) σ U ∧
+      (∀ x ∈ U, (σ x).IsInvertible) ∧ ∀ x ∈ U, ∀ (v w : E), ((A x) ((σ x) v)) ((σ x) w) = inner v w
+OnePatch.Physical.Geometry.Contour.metricFrame_spec {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U : Set E} {A : E → E →L[ℝ] E →L[ℝ] ℝ} (hA : SmoothMetric A U) :
+  ContDiffOn ℝ (↑⊤) (metricFrame A U) U ∧
+    (∀ x ∈ U, (metricFrame A U x).IsInvertible) ∧
+      ∀ x ∈ U, ∀ (v w : E), ((A x) ((metricFrame A U x) v)) ((metricFrame A U x) w) = inner v w
+def OnePatch.Physical.Geometry.Contour.metricFlow : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] → (E → E →L[ℝ] E →L[ℝ] ℝ) → Set E → ℝ × E × E → E × E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] A U => flow (leviFrame (metricFrame A U))
+OnePatch.Physical.Geometry.Contour.metricFlow_spec {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U : Set E} {A : E → E →L[ℝ] E →L[ℝ] ℝ} (ho : IsOpen U) (hu : Metric.closedBall 0 1 ⊆ U)
+  (hA : SmoothMetric A U) : GlobalFlow (leviFrame (metricFrame A U)) (metricFlow A U)
+structure OnePatch.Physical.Geometry.Contour.RayBall.GlobalFlow {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (g : Frame E) (φ : ℝ × E × E → E × E) : Prop
+number of parameters: 5
+fields:
+  OnePatch.Physical.Geometry.Contour.RayBall.GlobalFlow.smooth : ContDiff ℝ (↑⊤) φ
+  OnePatch.Physical.Geometry.Contour.RayBall.GlobalFlow.init : ∀ (z : E × E), φ (0, z) = z
+  OnePatch.Physical.Geometry.Contour.RayBall.GlobalFlow.speed : ∀ (t : ℝ) (z : E × E), ‖(φ (t, z)).2‖ = ‖z.2‖
+  OnePatch.Physical.Geometry.Contour.RayBall.GlobalFlow.law : ∀ (t s : ℝ) (z : E × E), φ (s, φ (t, z)) = φ (t + s, z)
+  OnePatch.Physical.Geometry.Contour.RayBall.GlobalFlow.ode : ∀ᶠ (r : ℝ) in nhds 1,
+      ∀ (s : ℝ) (z : E × E),
+        (φ (s, z)).1 ∈ Metric.closedBall 0 r →
+          ‖(φ (s, z)).2‖ = 1 → ∀ᶠ (u : ℝ) in nhds s, HasDerivAt (fun t => φ (t, z)) (geodesicField g (φ (u, z))) u
+constructor:
+  OnePatch.Physical.Geometry.Contour.RayBall.GlobalFlow.mk {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {g : Frame E} {φ : ℝ × E × E → E × E} (smooth : ContDiff ℝ (↑⊤) φ) (init : ∀ (z : E × E), φ (0, z) = z)
+    (speed : ∀ (t : ℝ) (z : E × E), ‖(φ (t, z)).2‖ = ‖z.2‖)
+    (law : ∀ (t s : ℝ) (z : E × E), φ (s, φ (t, z)) = φ (t + s, z))
+    (ode :
+      ∀ᶠ (r : ℝ) in nhds 1,
+        ∀ (s : ℝ) (z : E × E),
+          (φ (s, z)).1 ∈ Metric.closedBall 0 r →
+            ‖(φ (s, z)).2‖ = 1 → ∀ᶠ (u : ℝ) in nhds s, HasDerivAt (fun t => φ (t, z)) (geodesicField g (φ (u, z))) u) :
+    GlobalFlow g φ
+def OnePatch.RankTwo.leviFrame : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] → [inst_2 : FiniteDimensional ℝ E] → (E → E →L[ℝ] E) → Frame E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] σ =>
+  { σ := σ, Γ := fun x => LinearMap.toContinuousLinearMap (↑LinearMap.toContinuousLinearMap ∘ₗ connectionLinear σ x) }
+def OnePatch.RankTwo.frameBracket : {E : Type} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℝ E] → (E → E →L[ℝ] E) → E → E → E → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] σ x v w =>
+  (σ x).inverse (((fderiv ℝ σ x) ((σ x) v)) w - ((fderiv ℝ σ x) ((σ x) w)) v)
+def OnePatch.RankTwo.frameKoszul : {E : Type} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℝ E] → (E → E →L[ℝ] E) → E → E → E → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] σ x v w u =>
+  (inner u (frameBracket σ x v w) - inner v (frameBracket σ x w u) + inner w (frameBracket σ x u v)) / 2
+OnePatch.RankTwo.leviFrame_inner {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (σ : E → E →L[ℝ] E) (x v w u : E) : inner u ((((leviFrame σ).Γ x) v) w) = frameKoszul σ x v w u
+OnePatch.RankTwo.leviFrame_metric {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (σ : E → E →L[ℝ] E) (x v w u : E) : inner u ((((leviFrame σ).Γ x) v) w) = -inner w ((((leviFrame σ).Γ x) v) u)
+OnePatch.RankTwo.leviFrame_torsion {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {σ : E → E →L[ℝ] E}
+  [FiniteDimensional ℝ E] (hinv : ∀ (x : E), (σ x).IsInvertible) : TorsionFree (leviFrame σ)
+OnePatch.RankTwo.leviFrame_unique {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {g : Frame E} (hinv : ∀ (x : E), (g.σ x).IsInvertible)
+  (metric : ∀ (x v w u : E), inner u (((g.Γ x) v) w) = -inner w (((g.Γ x) v) u)) (ht : TorsionFree g) :
+  leviFrame g.σ = g
+OnePatch.Physical.Geometry.Contour.euclidean_simple {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] : SimpleMetric euclideanMetric Set.univ
+OnePatch.Physical.Geometry.Contour.tensor_boundary_data {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} {m : ℕ}
+  {F : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} (ho : IsOpen U) (hu : Metric.closedBall 0 1 ⊆ U)
+  (hA : SmoothMetric A U) (hz : ∀ (z : E × E) (T : ℝ), BoundaryChord A U z T → Iₘ A U F z T = 0) :
+  TensorZeroData (metricFlow A U) (tensorInFrame (metricFrame A U) F)
+OnePatch.Physical.Geometry.Contour.tensor_local_potential {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {σ : E → E →L[ℝ] E} {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} {U : Set E}
+  {φ : ℝ × E × E → E × E} (dim : 3 ≤ Module.finrank ℝ E) (ho : IsOpen U) (hu : Metric.closedBall 0 1 ⊆ U)
+  (hσ : ContDiffOn ℝ (↑⊤) σ U) (hinv : ∀ x ∈ U, (σ x).IsInvertible) (hf : ContDiffOn ℝ (↑⊤) f U)
+  (hs : ∀ x ∈ Metric.ball 0 1, OnePatch.Polarization.Symmetric (f x))
+  (pos :
+    ∀ (z : E × E),
+      z.1 ∈ Metric.sphere 0 1 →
+        ‖z.2‖ = 1 →
+          along (leviFrame σ) ballFunction z = 0 →
+            0 < (fderiv ℝ (along (leviFrame σ) ballFunction) z) (geodesicField (leviFrame σ) z))
+  (H : GlobalFlow (leviFrame σ) φ) (he : Escapes φ) (hn : ClosedNoConjugate φ) (hz : TensorZeroData φ f) :
+  FramePotential σ f
+OnePatch.Physical.Geometry.Contour.tensor_global_potential {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {σ : E → E →L[ℝ] E} {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ}
+  {φ : ℝ × E × E → E × E} (dim : 3 ≤ Module.finrank ℝ E) (hσ : ContDiff ℝ (↑⊤) σ) (hinv : ∀ (x : E), (σ x).IsInvertible)
+  (hf : ContDiff ℝ (↑⊤) f) (hs : ∀ x ∈ Metric.ball 0 1, OnePatch.Polarization.Symmetric (f x))
+  (pos :
+    ∀ (z : E × E),
+      z.1 ∈ Metric.sphere 0 1 →
+        ‖z.2‖ = 1 →
+          along (leviFrame σ) ballFunction z = 0 →
+            0 < (fderiv ℝ (along (leviFrame σ) ballFunction) z) (geodesicField (leviFrame σ) z))
+  (H : GlobalFlow (leviFrame σ) φ) (he : Escapes φ) (hn : ClosedNoConjugate φ) (hz : TensorZeroData φ f) :
+  FramePotential σ f
+OnePatch.Physical.Geometry.Contour.RayBall.surround_existsN {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {g : Frame E} {φ : ℝ × E × E → E × E} [FiniteDimensional ℝ E] (dim : 0 < Module.finrank ℝ E) (hg : GlobalFlow g φ)
+  (he : Escapes φ) (hσ : ContDiff ℝ (↑⊤) g.σ) (hΓ : ContDiff ℝ (↑⊤) g.Γ) (hinv : ∀ (x : E), (g.σ x).IsInvertible)
+  (bd : StrictBoundary g ballFunction (Metric.ball 0 1)) (hn : ClosedNoConjugate φ) :
+  ∃ R q₀ K, Surround g φ (radial R) R q₀ ∧ IsCompact K ∧ Metric.closedBall 0 1 ⊆ interior K ∧ ∀ x ∈ K, radial R x < 0
+OnePatch.Physical.Geometry.Contour.Surround.transverseN {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {p : OnePatch.Boundary.Vel E} {g : Frame E}
+  {φ : ℝ × E × E → E × E} {ρ : E → ℝ} {R : ℝ} {q₀ : OnePatch.Boundary.Vel E × OnePatch.Boundary.Vel E} {d : RaySpace q₀}
+  (h : Surround g φ ρ R q₀) [FiniteDimensional ℝ E] {x : E × E} {t u : ℝ} (hx : ρ x.1 < 0) (hv : ‖x.2‖ = 1)
+  (hn : ∀ (r : ℝ), (φ (r, x)).2 ≠ ↑p) (ht : t ∈ Set.Ioo (times φ ρ x).1 (times φ ρ x).2)
+  (hu : u ∈ Set.Ioo (times φ ρ x).1 (times φ ρ x).2) (gt : GoodN φ ρ R p d (readPhaseN p (φ (t, x))))
+  (gu : GoodN φ ρ R p d (readPhaseN p (φ (u, x)))) (htu : t < u) :
+  OnePatch.Geometry.Transverse (fderiv ℝ (localRayN φ ρ R p d) (readPhaseN p (φ (t, x))))
+    (fderiv ℝ (localRayN φ ρ R p d) (readPhaseN p (φ (u, x))))
+OnePatch.Physical.Geometry.Contour.Surround.coordinatesN {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {g : Frame E} {φ : ℝ × E × E → E × E} {ρ : E → ℝ} {R : ℝ}
+  {q₀ : OnePatch.Boundary.Vel E × OnePatch.Boundary.Vel E} (h : Surround g φ ρ R q₀) [FiniteDimensional ℝ E] {K : Set E}
+  (dim : 3 ≤ Module.finrank ℝ E) (hK : IsCompact K) (hsub : Metric.closedBall 0 1 ⊆ interior K) (hi : ∀ x ∈ K, ρ x < 0)
+  (skew : ∀ (x v : E), inner v (((g.Γ x) v) v) = 0) : HasCoordinatesN g
+OnePatch.Physical.Geometry.Contour.tensor_strict_potential {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {G H : Type} [TopologicalSpace G] [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] {K : Set E} {Q : Type} [FiniteDimensional ℝ E] {k : ℕ}
+  {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} {γ : OnePatch.Ray.Family E Q} {g : Frame E} {O : Set E}
+  [T2Space G] [PreconnectedSpace G] [NoncompactSpace G] [FiniteDimensional ℝ H] [FiniteDimensional ℝ V]
+  (dim : 2 ≤ Module.finrank ℝ E) (hg : Geodesic γ g) (cover : Covers γ O) (hf : ContDiff ℝ (↑⊤) f)
+  (hs : ∀ x ∈ O, OnePatch.Polarization.Symmetric (f x)) (paths : ∀ (q : Q), Continuous (rayPoint γ q)) {R : ℝ}
+  (length : ∀ (q : Q), γ.len q ≤ R) (hz : OnePatch.Ray.ray γ (OnePatch.Ray.eval f) = 0) {ρ : E → ℝ}
+  (bd : StrictBoundary g ρ O) (ends : ∀ (x : E), x ∈ γ.bd ↔ ρ x = 0) (skew : ∀ (x v : E), inner v (((g.Γ x) v) v) = 0)
+  (hpaths : ∀ (q : Q), ∀ t ∈ Set.Icc 0 (γ.len q), (γ.path q t).1 ∈ closure O) (hK : IsCompact K)
+  (hsub : closure O ⊆ interior K) (hσ : ContDiff ℝ (↑⊤) g.σ) (hΓ : ContDiff ℝ (↑⊤) g.Γ)
+  (hinv : ∀ (x : E), (g.σ x).IsInvertible) (κ : E × OnePatch.Boundary.Vel E → G) (hκ : ContinuousOn κ (K ×ˢ Set.univ))
+  (atlas : (p : G) → OnePatch.Atlas.Patch G H p) (dv : Module.finrank ℝ E = 1 + Module.finrank ℝ V)
+  (dh : Module.finrank ℝ H = Module.finrank ℝ V + Module.finrank ℝ V)
+  (coords :
+    ∀ (p q : G),
+      q ∈ κ '' K ×ˢ Set.univ → (atlas p).block ∈ nhds q → ∃ c, Nonempty (RayCoordinates K g c κ (atlas p) q)) :
+  ∃ a,
+    (∀ (x : E), OnePatch.Polarization.Symmetric (a x)) ∧
+      ContDiff ℝ (↑⊤) a ∧ (∀ x ∈ γ.bd, a x = 0) ∧ Set.EqOn f (OnePatch.Covariant.ds g a) O
+OnePatch.Physical.Geometry.Contour.tensor_boundary_potential {E V G H Q : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace G] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [FiniteDimensional ℝ E] {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} {γ : OnePatch.Ray.Family E Q}
+  {g : Frame E} {O K : Set E} [T2Space G] [PreconnectedSpace G] [NoncompactSpace G] [FiniteDimensional ℝ H]
+  [FiniteDimensional ℝ V] {u : E × OnePatch.Boundary.Vel E → ℝ} (dim : 2 ≤ Module.finrank ℝ E) (hg : Geodesic γ g)
+  (cover : Covers γ O) (hf : ContDiff ℝ (↑⊤) f) (hs : ∀ x ∈ O, OnePatch.Polarization.Symmetric (f x))
+  (hc : ∀ (q : Q), Continuous fun t => OnePatch.Ray.eval f (γ.path q t))
+  (hp : OnePatch.Ray.Primitive γ (OnePatch.Ray.eval f) u) (P : TensorPrimitive k u)
+  (hz : OnePatch.Ray.ray γ (OnePatch.Ray.eval f) = 0) (ho : IsOpen O) (bd : BoundaryJet.Defining O)
+  (rim_bd : BoundaryJet.rim O ⊆ γ.bd) (hpaths : ∀ (q : Q), ∀ t ∈ Set.Icc 0 (γ.len q), (γ.path q t).1 ∈ closure O)
+  (hK : IsCompact K) (hsub : closure O ⊆ interior K) (hσ : ContDiff ℝ (↑⊤) g.σ) (hΓ : ContDiff ℝ (↑⊤) g.Γ)
+  (hinv : ∀ (x : E), (g.σ x).IsInvertible) (κ : E × OnePatch.Boundary.Vel E → G) (hκ : ContinuousOn κ (K ×ˢ Set.univ))
+  (atlas : (p : G) → OnePatch.Atlas.Patch G H p)
+  (segments :
+    (p q : G) →
+      q ∈ κ '' K ×ˢ Set.univ → (atlas p).block ∈ nhds q → (c : VelocityChart E V) × { S // S.transport.g = g }) :
+  ∃ a,
+    (∀ (x : E), OnePatch.Polarization.Symmetric (a x)) ∧
+      ContDiff ℝ (↑⊤) a ∧ (∀ x ∈ γ.bd, a x = 0) ∧ Set.EqOn f (OnePatch.Covariant.ds g a) O
+OnePatch.Physical.Geometry.Contour.tensor_chords_potential {E V G H Q : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace G] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  {u : E × OnePatch.Boundary.Vel E → ℝ} {K O : Set E} {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ}
+  {γ : OnePatch.Ray.Family E Q} {g : Frame E} [FiniteDimensional ℝ E] [T2Space G] [PreconnectedSpace G]
+  [NoncompactSpace G] [FiniteDimensional ℝ H] [FiniteDimensional ℝ V] (dim : 2 ≤ Module.finrank ℝ E) (hg : Geodesic γ g)
+  (cover : Covers γ O) (hf : Continuous f) (hs : ∀ x ∈ O, OnePatch.Polarization.Symmetric (f x))
+  (hc : ∀ (q : Q), Continuous fun t => OnePatch.Ray.eval f (γ.path q t))
+  (hp : OnePatch.Ray.Primitive γ (OnePatch.Ray.eval f) u) (P : TensorPrimitive k u)
+  (hz : OnePatch.Ray.ray γ (OnePatch.Ray.eval f) = 0) (s : OnePatch.Projection.Sampler E k) (hK : IsCompact K)
+  (hout : ∀ x ∉ K, ∀ (v : OnePatch.Boundary.Vel E), u (x, v) = 0)
+  (hzero : ∀ x ∉ closure O, ∀ (v : OnePatch.Boundary.Vel E), OnePatch.Ray.remainder s u (x, v) = 0)
+  (hσ : ContDiff ℝ (↑⊤) g.σ) (hΓ : ContDiff ℝ (↑⊤) g.Γ) (hinv : ∀ (x : E), (g.σ x).IsInvertible)
+  (κ : E × OnePatch.Boundary.Vel E → G) (hκ : ContinuousOn κ (K ×ˢ Set.univ))
+  (atlas : (p : G) → OnePatch.Atlas.Patch G H p)
+  (segments :
+    (p q : G) →
+      q ∈ κ '' K ×ˢ Set.univ → (atlas p).block ∈ nhds q → (c : VelocityChart E V) × { S // S.transport.g = g }) :
+  ∃ a,
+    (∀ (x : E), OnePatch.Polarization.Symmetric (a x)) ∧
+      ContDiff ℝ (↑⊤) a ∧ (∀ x ∈ γ.bd, a x = 0) ∧ Set.EqOn f (OnePatch.Covariant.ds g a) O
+OnePatch.Physical.Geometry.Contour.FrameTransport.tensor_angular_at_mark {E V : Type} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] {c : VelocityChart E V} {u : E × V → ℝ} {p : E × V}
+  [FiniteDimensional ℝ E] {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} (T : FrameTransport c 0)
+  (dim : 2 ≤ Module.finrank ℝ E) (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.σ x)
+  (hΓ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.Γ x) (hi : (T.g.σ p.1).IsInvertible)
+  (hw : ∀ᶠ (z : E × E) in nhds (p.1, ↑(c.θ p.2)), ContDiffAt ℝ (↑⊤) (fun z => ‖z.2‖ ^ k * u (z.1, c.radial z.2)) z)
+  (hu : ∀ᶠ (z : E × V) in nhds p, DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (T.X z) = (f z.1) fun x => ↑(c.θ z.2))
+  {γ₀ : ℝ → E × V} {a : ℝ} (hp : γ₀ a = p) (vel : ∀ᶠ (t : ℝ) in nhds a, HasDerivAt γ₀ (T.X (γ₀ t)) t)
+  (his : ∀ᶠ (t : ℝ) in nhds a, t ≠ a → OnePatch.Geometry.Regular (c.tensorFields k) u (γ₀ t)) :
+  ∃ b, 0 < b ∧ ∀ᶠ (x : E) in nhds p.1, AnalyticOnNhd ℝ (fun v => u (x, v)) (Metric.ball p.2 b)
+OnePatch.Physical.Geometry.Contour.FrameTransport.tensor_joint_at_mark {E V Z : Type} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
+  {c : VelocityChart E V} {u : E × V → ℝ} {p : E × V} {s : E → ℝ} {C : ContactChart Z c.ev p s} [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ Z] {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} (T : FrameTransport c 0)
+  (h : ContactChart.Adapted c p s T.g.σ C) (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.σ x)
+  (hΓ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.Γ x) (hi : (T.g.σ p.1).IsInvertible)
+  (hw : ∀ᶠ (z : E × E) in nhds (p.1, ↑(c.θ p.2)), ContDiffAt ℝ (↑⊤) (fun z => ‖z.2‖ ^ k * u (z.1, c.radial z.2)) z)
+  (hu : ∀ᶠ (z : E × V) in nhds p, DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (T.X z) = (f z.1) fun x => ↑(c.θ z.2))
+  {γ₀ : ℝ → E × V} {a : ℝ} (hp : γ₀ a = p) (vel : ∀ᶠ (t : ℝ) in nhds a, HasDerivAt γ₀ (T.X (γ₀ t)) t)
+  (his : ∀ᶠ (t : ℝ) in nhds a, t ≠ a → OnePatch.Geometry.Regular (c.tensorFields k) u (γ₀ t)) :
+  JointChart (C.weighted k u)
+OnePatch.Physical.Geometry.Contour.FrameTransport.tensor_contact {E V Z : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] {c : VelocityChart E V}
+  {u : E × V → ℝ} {p : E × V} {s : E → ℝ} [FiniteDimensional ℝ E] [FiniteDimensional ℝ Z] {k : ℕ}
+  {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} [MeasurableSpace Z] [BorelSpace Z]
+  (μ : MeasureTheory.Measure (OnePatch.Boxes.Coord Z)) [μ.IsAddHaarMeasure] (ν : MeasureTheory.Measure Z)
+  [ν.IsAddHaarMeasure] (m : MeasureTheory.Measure (Site Z)) [m.IsAddHaarMeasure]
+  (dim : Module.finrank ℝ E = 2 + Module.finrank ℝ Z) (T : FrameTransport c 0)
+  (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.σ x) (hΓ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.Γ x)
+  (hi : (T.g.σ p.1).IsInvertible)
+  (hw : ∀ᶠ (z : E × E) in nhds (p.1, ↑(c.θ p.2)), ContDiffAt ℝ (↑⊤) (fun z => ‖z.2‖ ^ k * u (z.1, c.radial z.2)) z)
+  (hu : ∀ᶠ (z : E × V) in nhds p, DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (T.X z) = (f z.1) fun x => ↑(c.θ z.2))
+  {γ₀ : ℝ → E × V} {a : ℝ} (hp : γ₀ a = p) (vel : ∀ᶠ (t : ℝ) in nhds a, HasDerivAt γ₀ (T.X (γ₀ t)) t)
+  (his : ∀ᶠ (t : ℝ) in nhds a, t ≠ a → OnePatch.Geometry.Regular (c.tensorFields k) u (γ₀ t)) {A : Set V}
+  (ha : IsPreconnected A) (ho : IsOpen A) (hv : p.2 ∈ A)
+  (smooth : ∀ v ∈ A, ∀ᶠ (y : E) in nhds p.1, ContDiffAt ℝ (↑⊤) (fun x => u (x, v)) y)
+  (ang : ∀ᶠ (x : E) in nhds p.1, AnalyticOnNhd ℝ (fun v => u (x, v)) A)
+  (side : ∀ᶠ (x : E) in nhds p.1, s x < 0 → ∃ v ∈ A, OnePatch.Geometry.Regular (c.tensorFields k) u (x, v))
+  (hs : ∀ᶠ (y : E) in nhds p.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s p.1 = 0) (hsd : fderiv ℝ s p.1 ≠ 0)
+  (ht : (fderiv ℝ s p.1) (T.X p).1 = 0) : OnePatch.Geometry.Regular (c.tensorFields k) u p
+def OnePatch.Physical.Geometry.Contour.VelocityChart.tensorFields : {E V : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : NormedAddCommGroup V] → [inst_3 : NormedSpace ℝ V] → VelocityChart E V → ℕ → Set (E × V → ℝ) :=
+fun {E V} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] c k =>
+  {f | ∃ a, ContDiff ℝ (↑⊤) a ∧ f = fun x => (a x.1) fun x_1 => ↑(c.θ x.2)}
+def OnePatch.Physical.Geometry.Contour.JointChart : {Z : Type} →
+  [inst : NormedAddCommGroup Z] → [inst : InnerProductSpace ℝ Z] → (Space Z → ℝ × Z → ℂ) → Prop :=
+fun {Z} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] F =>
+  ∃ n v A B, OnePatch.Midpoint.Joint v ∧ ∀ (x : Space Z) (y : ℝ × Z), v (A x, B y) = F x y
+OnePatch.Midpoint.joint_spray_polynomial.{u_1} {ι : Type u_1} {n : ℕ}
+  (R : OnePatch.Angular.Calculus.Realization.LocalSpray (EuclideanSpace ℝ (Fin n)) ι) :
+  ∃ ρ,
+    0 < ρ ∧
+      ∀ (m : ℕ) (ε : ℝ),
+        0 < ε →
+          ε < ρ →
+            ∀ (D O : Set ((ℝ × EuclideanSpace ℝ (Fin n)) × EuclideanSpace ℝ (Fin n)))
+              (L :
+                (ℝ × EuclideanSpace ℝ (Fin n)) × EuclideanSpace ℝ (Fin n) →
+                  EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))
+              (s t : ℝ),
+              OnePatch.Angular.Calculus.Realization.LabelBox R ε D O L s t →
+                (∃ d < 1 / 4, ∀ z ∈ D, |z.1.1| ≤ d) →
+                  (∀ (y : ℝ × EuclideanSpace ℝ (Fin n)) (q : EuclideanSpace ℝ (Fin n)), R.χ y q ∈ Set.Icc 0 1) →
+                    (∀ z ∈ D, R.χ z.1 z.2 = 1) →
+                      ∀ (u : (ℝ × EuclideanSpace ℝ (Fin n)) × EuclideanSpace ℝ (Fin n) → ℂ),
+                        ContDiffOn ℝ (↑⊤) u D →
+                          (∀ z ∈ D,
+                              OnePatch.Angular.Calculus.Realization.PolynomialSlope m
+                                (OnePatch.Angular.Calculus.Realization.driftSource (fun x x => 1) (R.g ε) (R.lower ε)
+                                  (Function.curry u))
+                                z.1 z.2) →
+                            (∀ z ∈ O,
+                                OnePatch.Angular.Calculus.Realization.PolynomialSlope m (Function.curry u) z.1 z.2) →
+                              OnePatch.Midpoint.Joint fun z =>
+                                u (z.1, OnePatch.Midpoint.slopeFrame (EuclideanSpace.basisFun (Fin n) ℝ) z.2)
+OnePatch.Angular.Calculus.Realization.qLap_pow_of_polynomial.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [MeasureTheory.volume.IsAddHaarMeasure] {Ψ : ℝ → Type u_2} (w : OnePatch.Angular.Calculus.Setting Ψ)
+  (v : OnePatch.Angular.Calculus.Realization.Test E) (y : ℝ × E) (q : E) {m p : ℕ} (hp : m < 2 * p)
+  (h : OnePatch.Angular.Calculus.Realization.PolynomialSlope m (OnePatch.Angular.Calculus.Realization.physical v) y q) :
+  ∀ᶠ (z : E) in nhds q,
+    OnePatch.Angular.Calculus.Realization.physical
+        (((OnePatch.Angular.Calculus.Realization.action w) (OnePatch.Angular.Calculus.Realization.qLap E Ψ ^ p)) v) y
+        z =
+      0
+OnePatch.Angular.Calculus.Realization.FixedOrder.of_vanishing.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [MeasureTheory.volume.IsAddHaarMeasure] {Ψ : ℝ → Type u_2} {U : (OnePatch.Angular.Calculus.Realization.Family E Ψ)ˣ}
+  {w : OnePatch.Angular.Calculus.Setting Ψ} (h : OnePatch.Angular.Calculus.Realization.Separator U w)
+  (v : OnePatch.Angular.Calculus.Realization.Test E) (p : ℕ) {φ : ℝ × E → E → ℝ}
+  (weight : OnePatch.Angular.Calculus.Realization.Multiplies w U φ) (hs : ∀ (y : ℝ × E) (q : E), φ y q ≤ 0)
+  (hz :
+    ∀ (y : ℝ × E) (q : E),
+      φ y q ≠ -10 →
+        ∀ᶠ (z : E) in nhds q,
+          OnePatch.Angular.Calculus.Realization.physical
+              (((OnePatch.Angular.Calculus.Realization.action w) (OnePatch.Angular.Calculus.Realization.qLap E Ψ ^ p))
+                v)
+              y z =
+            0) :
+  ‖OnePatch.Angular.Calculus.Realization.weighted U w v‖ ≤
+      OnePatch.Angular.Calculus.Realization.FixedOrder.cost w p v * OnePatch.Angular.Calculus.Realization.price 16 *
+        (1 / 3) ^ w.N ∧
+    ↑w.N * ‖OnePatch.Angular.Calculus.Realization.weighted U w v‖ ≤
+      OnePatch.Angular.Calculus.Realization.FixedOrder.cost w p v * OnePatch.Angular.Calculus.Realization.price 17 *
+        (1 / 3) ^ w.N
+OnePatch.Physical.Geometry.Contour.TensorMarkedEquation.prepared {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] {k : ℕ} {r : ℝ} {F : Space V → ℝ × V → ℂ}
+  {Γ : Acceleration V} {B : Space V → ContinuousMultilinearMap ℝ (fun i => Space V) ℂ}
+  (μ : MeasureTheory.Measure (OnePatch.Boxes.Coord V)) [μ.IsAddHaarMeasure] (ν : MeasureTheory.Measure V)
+  [ν.IsAddHaarMeasure] {n : ℕ} {E : Fin n → V} {e : V →ₗ[ℝ] Fin n → ℝ} (o : BoxFrame.Ortho E e)
+  (h : TensorMarkedEquation k r F Γ B) (hr : 0 < r) (hA : ContDiff ℝ (↑⊤) Γ)
+  (hz : ∀ (u v : Space V), (((Γ 0) u) v).2 = 0) {T ρ r₀ : ℝ} {P : Space V → FormalMultilinearSeries ℝ (ℝ × V) ℂ}
+  {n₀ : ℕ} {L : ℝ × V →L[ℝ] Fin n₀ → ℂ} {W : Space V × (Fin n₀ → ℂ) → ℂ} (g : Extension T ρ r₀ F P L W) :
+  DegreePrepared k μ ν F
+OnePatch.Physical.Geometry.Contour.DegreeSlopeData.expansion {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] {μ : MeasureTheory.Measure (OnePatch.Boxes.Coord V)}
+  [μ.IsAddHaarMeasure] {ν : MeasureTheory.Measure V} [ν.IsAddHaarMeasure] {T ρ r : ℝ} {F : Space V → ℝ × V → ℂ}
+  {P : Space V → FormalMultilinearSeries ℝ (ℝ × V) ℂ} {H : Site V → ℂ → ℂ} (k : ℕ) (g : DegreeSlopeData k T ρ r F P H)
+  (m : MeasureTheory.Measure (Site V)) [m.IsAddHaarMeasure]
+  (hre : ∀ (x : Space V) (z : ℝ × V), (starRingEnd ℂ) (F x z) = F x z)
+  (hz : ∀ x ∈ Metric.ball 0 r, x.1 < 0 → ∀ᶠ (z : ℝ × V) in nhds 0, F x z = 0) {j : ℕ}
+  {spray : Fin j → OnePatch.Physical.Geometry.Frequency.Monomial (Site V)}
+  (speed :
+    ∀ (z : ℝ), ∀ᶠ (x : Site V × ℝ) in nhds (0, z), (OnePatch.Physical.Geometry.Frequency.field spray x).1.1.1 = 1)
+  (pde : RealPDE spray (Metric.ball 0 r) (degreeTail k F)) (cells : DegreeCellProblem k μ ν ⋯ r P) :
+  ∀ᶠ (x : Space V × ℝ × V) in nhds (0, 0),
+    ∀ (y : ℝ) (z : ℝ × V),
+      y ≠ 0 →
+        y⁻¹ • z = x.2 →
+          OnePatch.Laurent.extend (k + 1) (F x.1) y z =
+            ∑ n ∈ Finset.range (k + 1), y ^ (k - n) • OnePatch.Laurent.term (P x.1) n z
+OnePatch.AllRanks.weak_ball_covariant {E ι : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Fintype ι] (e : OrthonormalBasis ι ℝ E) {k : ℕ} {d : E → ℝ}
+  {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} {g : Frame E} [MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (hp : ∀ x ∈ Metric.ball 0 1, 0 < d x) (hd : ContDiff ℝ (↑⊤) d)
+  (hf : ContDiff ℝ (↑⊤) f) (hs : ∀ x ∈ Metric.ball 0 1, OnePatch.Polarization.Symmetric (f x))
+  (hσ : ContDiff ℝ (↑⊤) g.σ)
+  (metric : ∀ x ∈ Metric.ball 0 1, ∀ (v w u : E), inner u (((g.Γ x) v) w) = -inner w (((g.Γ x) v) u))
+  (volume :
+    ∀ x ∈ Metric.ball 0 1,
+      ∀ (i : ι), coordDiv e (fun y => d y • (g.σ y) (e i)) x = d x * ∑ j, inner (e j) (((g.Γ x) (e j)) (e i)))
+  (h : OnePatch.AllRanks.CovariantSolenoidal e g f (Metric.ball 0 1))
+  (a : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ) :
+  ContDiff ℝ (↑⊤) a →
+    (∀ x ∈ Metric.sphere 0 1, a x = 0) →
+      ∫ (x : ↑(Metric.ball 0 1)),
+          OnePatch.AllRanks.pair e.toBasis (f ↑x) (OnePatch.Covariant.ds g a ↑x) ∂densityMeasure μ (Metric.ball 0 1) d =
+        0
+'OnePatch.Physical.Geometry.Contour.FrameTransport.tensor_contact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
