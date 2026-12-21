@@ -1,6 +1,7 @@
 # Tensor tomography on simple manifolds in arbitrary dimension and rank
 
-**Gabriel P. Paternain**
+*Developed and written with OpenAI’s ChatGPT and Codex*  
+**Under the mathematical direction of Gabriel P. Paternain**
 
 [Full manuscript (PDF)](one_patch_full_v2.pdf) · [LaTeX source](one_patch_full_v2.tex) · [Lean sources](LocalAB/src) · [Verification report](CleanBuild990/README.md) · [Rebuild instructions](CleanBuild990/REBUILD.md)
 
@@ -15,6 +16,10 @@ where $a$ is a smooth symmetric tensor of rank $m-1$ and $d^s$ is the symmetrize
 ## Reading the proof
 
 Section 2 reduces the global problem to two local statements on the unit sphere bundle. Theorem A gives angular analyticity at a point of a lifted geodesic from regularity along the punctured segment. Theorem B uses that analyticity to continue a local tensor representation from one side of a hypersurface. Sections 3–7 prove the local results. Section 8 explains how the mathematical statements correspond to the Lean declarations.
+
+## How the work was done
+
+This manuscript is the outcome of an extended mathematical investigation conducted with OpenAI’s ChatGPT and Codex. Their contributions include the discovery and development of proofs, the preparation of the manuscript and the construction of the accompanying Lean formalization. G. P. Paternain directed the investigation, proposed and critically examined mathematical strategies, and reviewed the correspondence between the formal statements and their mathematical formulations.
 
 ## What Lean checks
 
@@ -48,3 +53,11 @@ python3 -I LocalAB/verify.py check
 
 The [source guide](LocalAB/README.md) accompanies the original archive and describes its earlier incremental run. The [clean-build report](CleanBuild990/README.md) documents the subsequent full rebuild.
 
+## Licences
+
+- **Software.** The original Lean code, verification programs and build scripts, including their copies in the reproduction kit, are available under the [BSD 3-Clause License](LICENSE). External dependencies retain their own licences.
+- **Manuscript.** The full manuscript and its LaTeX source are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([licence text](LICENSE-MANUSCRIPT.txt)). Please retain the credit below, link to the licence and indicate any changes.
+
+### Suggested citation
+
+*Tensor tomography on simple manifolds in arbitrary dimension and rank*. Companion manuscript and Lean 4 formalization. Developed and written with OpenAI’s ChatGPT and Codex under the mathematical direction of Gabriel P. Paternain. [Project repository](https://github.com/gpaternain/tensor-tomography).
