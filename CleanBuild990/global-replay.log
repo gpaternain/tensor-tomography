@@ -1,0 +1,32 @@
+Global verification begins 2026-12-21T03:07:40Z
+990 axioms.log IDENTICAL 08dc31c071d4a8ce4b252eec92daf131559e09eb91071898e546e0a61fa51a3a
+990 dependencies.log IDENTICAL c5f241bed31bde5e47bd980ca8568e0f909a6d833cf6fb29dd40767c088792cb
+990 local-dependencies.log IDENTICAL 61bd5e7ad97e395f24781b7b64779e2b213c3904250cfda1870305ee9f05e092
+990 modules.txt IDENTICAL b72859451641375c30af53988bc0b8cba080136ab2a6e759fcc1cfb887d70547
+990 replay.log IDENTICAL b5f53b6970bb67f6dcfb1d835e479dbaafe0c7fc77feb2862546487de5970bfe
+990 statements.txt IDENTICAL 46c6f88bfcf9a488353808d20b2bb2955df231ff87fa81a36552f745a0099cba
+Reports match byte for byte.
+Confirmed identical global source files and order. Copying the first 967 freshly built objects.
+Archive hashes verified.
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Checking the theorem statement and dependencies
+Replaying the project with the Lean kernel
+Modules inspected 967
+Safe entries inspected 11809
+Public entries in new modules 367
+Axioms #[propext, Quot.sound, Classical.choice]
+PASS. All project dependencies checked.
+Theorem entries, including generated and private lemmas 8213
+Generated unsafe or partial entries skipped by Lean replay 4223
+Replaying 11775 distinct fresh declarations
+PASS. Lean kernel replay completed.
+Archive hashes verified.
+967 axioms.log IDENTICAL 06fa3d87535950b912b5033ed6d74a67c0e922e8ce520c256409d12e34975602
+967 dependencies.log IDENTICAL 0405243c639aaf6607f4ed1b16e3e6ff27907664dc260697dd9d4c07c346122b
+967 modules.txt IDENTICAL 0280854fa4787645d13d14c5d851b4dfaa0e5b6945887890e5884f6e2cc938f5
+967 replay.log IDENTICAL 4766b588840117282ec422276e6c266b67bf18e2b66a831d0bbe0b0f771f0109
+967 statements.txt IDENTICAL 6e8d3f1ed796ba71f1277a7e617cfc7cd2abddcf1f3ded409c97ac08a954c414
+Reports match byte for byte.
+All 11 regenerated reports match the archive reports byte for byte.
+Global verification completed 2026-12-21T03:13:22Z
