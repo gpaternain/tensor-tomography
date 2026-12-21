@@ -1,0 +1,424 @@
+OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremA {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {A : E → E →L[ℝ] E →L[ℝ] ℝ}
+  {U : Set E} {a : OnePatch.Boundary.Vel E} {k : ℕ} {p : E × LocalAtlas.Coordinates E}
+  {u : E × LocalAtlas.Coordinates E → ℝ} {γ : ℝ → E × LocalAtlas.Coordinates E} (dim : 2 ≤ Module.finrank ℝ E)
+  (ho : IsOpen U) (hA : SmoothMetric A U) (hp : p.1 ∈ U) {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ}
+  (hu :
+    ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds p,
+      DifferentiableAt ℝ u z ∧
+        (fderiv ℝ u z) (LocalAtlas.field A U a z) = OnePatch.Boundary.diag (f z.1) (LocalAtlas.field A U a z).1)
+  (hw : ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds p, ContDiffAt ℝ (↑⊤) u z) (hγ : γ 0 = p)
+  (vel : ∀ᶠ (t : ℝ) in nhds 0, HasDerivAt γ (LocalAtlas.field A U a (γ t)) t)
+  (his : ∀ᶠ (t : ℝ) in nhds 0, t ≠ 0 → LocalAtlas.TensorGerm A U a k u (γ t)) : ∃ r, AngularBall u p r
+OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {A : E → E →L[ℝ] E →L[ℝ] ℝ}
+  {U : Set E} {a : OnePatch.Boundary.Vel E} {k : ℕ} {p : E × LocalAtlas.Coordinates E}
+  {u : E × LocalAtlas.Coordinates E → ℝ} {s : E → ℝ} {r : ℝ} (dim : 2 ≤ Module.finrank ℝ E) (ho : IsOpen U)
+  (hA : SmoothMetric A U) (hp : p.1 ∈ U) {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ}
+  (hu :
+    ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds p,
+      DifferentiableAt ℝ u z ∧
+        (fderiv ℝ u z) (LocalAtlas.field A U a z) = OnePatch.Boundary.diag (f z.1) (LocalAtlas.field A U a z).1)
+  (he : AngularBall u p r)
+  (side : ∀ᶠ (x : E) in nhds p.1, s x < 0 → ∃ v ∈ Metric.ball p.2 r, LocalAtlas.TensorGerm A U a k u (x, v))
+  (hs : ∀ᶠ (y : E) in nhds p.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s p.1 = 0) (hsd : fderiv ℝ s p.1 ≠ 0)
+  (ht : (fderiv ℝ s p.1) (LocalAtlas.field A U a p).1 = 0) : LocalAtlas.TensorGerm A U a k u p
+OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremA_scalar {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {A : E → E →L[ℝ] E →L[ℝ] ℝ}
+  {U : Set E} {a : OnePatch.Boundary.Vel E} {p : E × LocalAtlas.Coordinates E} {u : E × LocalAtlas.Coordinates E → ℝ}
+  {γ : ℝ → E × LocalAtlas.Coordinates E} (dim : 2 ≤ Module.finrank ℝ E) (ho : IsOpen U) (hA : SmoothMetric A U)
+  (hp : p.1 ∈ U) {f : E → ℝ}
+  (hu :
+    ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds p,
+      DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (LocalAtlas.field A U a z) = f z.1)
+  (hw : ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds p, ContDiffAt ℝ (↑⊤) u z) (hγ : γ 0 = p)
+  (vel : ∀ᶠ (t : ℝ) in nhds 0, HasDerivAt γ (LocalAtlas.field A U a (γ t)) t)
+  (his : ∀ᶠ (t : ℝ) in nhds 0, t ≠ 0 → ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds (γ t), u z = 0) :
+  ∃ r, AngularBall u p r
+OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {A : E → E →L[ℝ] E →L[ℝ] ℝ}
+  {U : Set E} {a : OnePatch.Boundary.Vel E} {p : E × LocalAtlas.Coordinates E} {u : E × LocalAtlas.Coordinates E → ℝ}
+  {s : E → ℝ} {r : ℝ} (dim : 2 ≤ Module.finrank ℝ E) (ho : IsOpen U) (hA : SmoothMetric A U) (hp : p.1 ∈ U) {f : E → ℝ}
+  (hu :
+    ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds p,
+      DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (LocalAtlas.field A U a z) = f z.1)
+  (he : AngularBall u p r)
+  (side :
+    ∀ᶠ (x : E) in nhds p.1,
+      s x < 0 → ∃ v ∈ Metric.ball p.2 r, ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds (x, v), u z = 0)
+  (hs : ∀ᶠ (y : E) in nhds p.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s p.1 = 0) (hsd : fderiv ℝ s p.1 ≠ 0)
+  (ht : (fderiv ℝ s p.1) (LocalAtlas.field A U a p).1 = 0) : ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds p, u z = 0
+OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_fibre {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {s : E → ℝ} {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ}
+  [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E}
+  {a : OnePatch.Boundary.Vel E} {z₀ : E × LocalAtlas.Coordinates E} {w : E × LocalAtlas.Coordinates E → ℝ} {r : ℝ}
+  (dim : 2 ≤ Module.finrank ℝ E) (ho : IsOpen U) (hA : SmoothMetric A U) (hp : z₀.1 ∈ U)
+  (hu :
+    ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds z₀,
+      DifferentiableAt ℝ w z ∧
+        (fderiv ℝ w z) (LocalAtlas.field A U a z) = OnePatch.Boundary.diag (f z.1) (LocalAtlas.field A U a z).1)
+  (he : AngularBall w z₀ r)
+  (side :
+    ∀ᶠ (x : E) in nhds z₀.1,
+      s x < 0 →
+        ∃ v ∈ Metric.ball z₀.2 r,
+          ∃ b,
+            ∀ᶠ (t : LocalAtlas.Coordinates E) in nhds v,
+              w (x, t) = OnePatch.Boundary.diag b (LocalAtlas.field A U a (x, t)).1)
+  (hs : ∀ᶠ (y : E) in nhds z₀.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s z₀.1 = 0) (hsd : fderiv ℝ s z₀.1 ≠ 0)
+  (ht : (fderiv ℝ s z₀.1) (LocalAtlas.field A U a z₀).1 = 0) : LocalAtlas.TensorGerm A U a k w z₀
+OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar_fibre {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {s : E → ℝ} [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)]
+  {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} {a : OnePatch.Boundary.Vel E} {z₀ : E × LocalAtlas.Coordinates E}
+  {w : E × LocalAtlas.Coordinates E → ℝ} {r : ℝ} (dim : 2 ≤ Module.finrank ℝ E) (ho : IsOpen U) (hA : SmoothMetric A U)
+  (hp : z₀.1 ∈ U) {g : E → ℝ}
+  (hu :
+    ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds z₀,
+      DifferentiableAt ℝ w z ∧ (fderiv ℝ w z) (LocalAtlas.field A U a z) = g z.1)
+  (he : AngularBall w z₀ r)
+  (side :
+    ∀ᶠ (x : E) in nhds z₀.1,
+      s x < 0 → ∃ v ∈ Metric.ball z₀.2 r, ∀ᶠ (t : LocalAtlas.Coordinates E) in nhds v, w (x, t) = 0)
+  (hs : ∀ᶠ (y : E) in nhds z₀.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s z₀.1 = 0) (hsd : fderiv ℝ s z₀.1 ≠ 0)
+  (ht : (fderiv ℝ s z₀.1) (LocalAtlas.field A U a z₀).1 = 0) : ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds z₀, w z = 0
+OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_patch {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {s : E → ℝ} {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ}
+  [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E}
+  {a : OnePatch.Boundary.Vel E} {z₀ : E × LocalAtlas.Coordinates E} {w : E × LocalAtlas.Coordinates E → ℝ}
+  (dim : 2 ≤ Module.finrank ℝ E) (ho : IsOpen U) (hA : SmoothMetric A U) (hp : z₀.1 ∈ U)
+  (hu :
+    ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds z₀,
+      DifferentiableAt ℝ w z ∧
+        (fderiv ℝ w z) (LocalAtlas.field A U a z) = OnePatch.Boundary.diag (f z.1) (LocalAtlas.field A U a z).1)
+  {P : Set (LocalAtlas.Coordinates E)} (hP : IsOpen P) (hcon : IsPreconnected P) (hv : z₀.2 ∈ P) (he : Mixed w z₀)
+  (ha : ∀ᶠ (x : E) in nhds z₀.1, AnalyticOnNhd ℝ (fun t => w (x, t)) P)
+  (side :
+    ∀ᶠ (x : E) in nhds z₀.1,
+      s x < 0 →
+        ∃ v ∈ P,
+          ∃ b,
+            ∀ᶠ (t : LocalAtlas.Coordinates E) in nhds v,
+              w (x, t) = OnePatch.Boundary.diag b (LocalAtlas.field A U a (x, t)).1)
+  (hs : ∀ᶠ (y : E) in nhds z₀.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s z₀.1 = 0) (hsd : fderiv ℝ s z₀.1 ≠ 0)
+  (ht : (fderiv ℝ s z₀.1) (LocalAtlas.field A U a z₀).1 = 0) : LocalAtlas.TensorGerm A U a k w z₀
+OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar_patch {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {s : E → ℝ} [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)]
+  {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} {a : OnePatch.Boundary.Vel E} {z₀ : E × LocalAtlas.Coordinates E}
+  {w : E × LocalAtlas.Coordinates E → ℝ} (dim : 2 ≤ Module.finrank ℝ E) (ho : IsOpen U) (hA : SmoothMetric A U)
+  (hp : z₀.1 ∈ U) {g : E → ℝ}
+  (hu :
+    ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds z₀,
+      DifferentiableAt ℝ w z ∧ (fderiv ℝ w z) (LocalAtlas.field A U a z) = g z.1)
+  {P : Set (LocalAtlas.Coordinates E)} (hP : IsOpen P) (hcon : IsPreconnected P) (hv : z₀.2 ∈ P) (he : Mixed w z₀)
+  (ha : ∀ᶠ (x : E) in nhds z₀.1, AnalyticOnNhd ℝ (fun t => w (x, t)) P)
+  (side : ∀ᶠ (x : E) in nhds z₀.1, s x < 0 → ∃ v ∈ P, ∀ᶠ (t : LocalAtlas.Coordinates E) in nhds v, w (x, t) = 0)
+  (hs : ∀ᶠ (y : E) in nhds z₀.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s z₀.1 = 0) (hsd : fderiv ℝ s z₀.1 ≠ 0)
+  (ht : (fderiv ℝ s z₀.1) (LocalAtlas.field A U a z₀).1 = 0) : ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds z₀, w z = 0
+OnePatch.Physical.Geometry.Contour.extension_on_patch {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {n : ℕ}
+  {p : X × (Fin n → ℝ)} {u : X × (Fin n → ℝ) → ℝ} {P : Set (Fin n → ℝ)} {D : Set (Fin n → ℂ)} (hP : IsOpen P)
+  (hp : p.2 ∈ P) (hD : IsOpen D) (hPD : ∀ v ∈ P, realAngles v ∈ D) {W : X × (Fin n → ℂ) → ℂ}
+  (h :
+    ∀ᶠ (x : X) in nhds p.1,
+      (∀ z ∈ D, ContDiffAt ℝ (↑⊤) W (x, z) ∧ DifferentiableAt ℂ (fun y => W (x, y)) z) ∧
+        ∀ v ∈ P, W (x, realAngles v) = ↑(u (x, v))) :
+  Mixed u p ∧ ∀ᶠ (x : X) in nhds p.1, AnalyticOnNhd ℝ (fun v => u (x, v)) P
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremA_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OnePatch.Physical.Geometry.Contour.LocalAtlas.theoremB_scalar_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def OnePatch.Physical.Geometry.Contour.AngularBall : {X : Type} →
+  [inst : NormedAddCommGroup X] →
+    [inst : NormedSpace ℝ X] → {n : ℕ} → (X × (Fin n → ℝ) → ℝ) → X × (Fin n → ℝ) → ℝ → Prop :=
+fun {X} [NormedAddCommGroup X] [NormedSpace ℝ X] {n} u p r =>
+  0 < r ∧
+    ∃ W,
+      ∀ᶠ (x : X) in nhds p.1,
+        (∀ w ∈ Metric.ball (realAngles p.2) r, ContDiffAt ℝ (↑⊤) W (x, w) ∧ DifferentiableAt ℂ (fun z => W (x, z)) w) ∧
+          ∀ v ∈ Metric.ball p.2 r, W (x, realAngles v) = ↑(u (x, v))
+def OnePatch.Physical.Geometry.Contour.realAngles : {p : ℕ} → (Fin p → ℝ) → Fin p → ℂ :=
+fun {p} θ i => ↑(θ i)
+def OnePatch.Physical.Geometry.Contour.LocalAtlas.TensorGerm : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] →
+          (E → E →L[ℝ] E →L[ℝ] ℝ) →
+            Set E →
+              OnePatch.Boundary.Vel E → ℕ → (E × LocalAtlas.Coordinates E → ℝ) → E × LocalAtlas.Coordinates E → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] A U a k u p =>
+  ∃ b,
+    (∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) b x ∧ OnePatch.Polarization.Symmetric (b x)) ∧
+      ∀ᶠ (z : E × LocalAtlas.Coordinates E) in nhds p, u z = OnePatch.Boundary.diag (b z.1) (LocalAtlas.field A U a z).1
+def OnePatch.Polarization.Symmetric : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] → {m : ℕ} → ContinuousMultilinearMap ℝ (fun i => E) ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {m} A => ∀ (u : Fin m → E) (σ : Equiv.Perm (Fin m)), A (u ∘ ⇑σ) = A u
+def OnePatch.Boundary.diag : {V : Type} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {F : Type} →
+        [inst_2 : NormedAddCommGroup F] →
+          [inst_3 : NormedSpace ℝ F] → {m : ℕ} → ContinuousMultilinearMap ℝ (fun i => V) F → V → F :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] {F} [NormedAddCommGroup F] [NormedSpace ℝ F] {m} P v => P fun x => v
+structure OnePatch.Physical.Geometry.Contour.SmoothMetric {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (A : E → E →L[ℝ] E →L[ℝ] ℝ) (U : Set E) : Prop
+number of parameters: 5
+fields:
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.smooth : ContDiffOn ℝ (↑⊤) A U
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.symmetric : ∀ x ∈ U, ∀ (v w : E), ((A x) v) w = ((A x) w) v
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.positive : ∀ x ∈ U, ∀ (v : E), v ≠ 0 → 0 < ((A x) v) v
+constructor:
+  OnePatch.Physical.Geometry.Contour.SmoothMetric.mk {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {A : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} (smooth : ContDiffOn ℝ (↑⊤) A U)
+    (symmetric : ∀ x ∈ U, ∀ (v w : E), ((A x) v) w = ((A x) w) v)
+    (positive : ∀ x ∈ U, ∀ (v : E), v ≠ 0 → 0 < ((A x) v) v) : SmoothMetric A U
+@[reducible] def OnePatch.Physical.Geometry.Contour.LocalAtlas.Coordinates : (E : Type) →
+  [inst : NormedAddCommGroup E] → [inst : InnerProductSpace ℝ E] → Type :=
+fun E [NormedAddCommGroup E] [InnerProductSpace ℝ E] => Fin (Module.finrank ℝ E - 1) → ℝ
+def OnePatch.Physical.Geometry.Contour.LocalAtlas.chart : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] →
+        OnePatch.Boundary.Vel E → VelocityChart E (LocalAtlas.Coordinates E) :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] a =>
+  { θ := anglesToN a ∘ ⇑(LocalAtlas.coordEquiv E), chart := ⋯, analytic := ⋯ }
+def OnePatch.Physical.Geometry.Contour.LocalAtlas.field : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] →
+          (E → E →L[ℝ] E →L[ℝ] ℝ) →
+            Set E → OnePatch.Boundary.Vel E → E × LocalAtlas.Coordinates E → E × LocalAtlas.Coordinates E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] A U a =>
+  (LocalAtlas.transport a (metricFrame A U)).X
+def OnePatch.Physical.Geometry.Contour.LocalAtlas.transport : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] →
+        (a : OnePatch.Boundary.Vel E) →
+          [inst_3 : FiniteDimensional ℝ E] → (E → E →L[ℝ] E) → FrameTransport (LocalAtlas.chart a) 0 :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] a
+    [FiniteDimensional ℝ E] σ =>
+  let g := leviFrame σ;
+  let skew := ⋯;
+  let L := LocalAtlas.coordEquiv E;
+  let Y := fun z => motionN a g (z.1, L z.2);
+  { g := g, f := 0, X := fun z => ((Y z).1, L.symm (Y z).2), base := ⋯, turn := ⋯, smooth := ⋯, equation := ⋯ }
+OnePatch.Physical.Geometry.Contour.LocalAtlas.field_base {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] (A : E → E →L[ℝ] E →L[ℝ] ℝ)
+  (U : Set E) (a : OnePatch.Boundary.Vel E) (z : E × LocalAtlas.Coordinates E) :
+  (LocalAtlas.field A U a z).1 = (metricFrame A U z.1) ↑((LocalAtlas.chart a).θ z.2)
+OnePatch.Physical.Geometry.Contour.LocalAtlas.unit_speed {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {A : E → E →L[ℝ] E →L[ℝ] ℝ}
+  {U : Set E} {a : OnePatch.Boundary.Vel E} (hA : SmoothMetric A U) {z : E × LocalAtlas.Coordinates E} (hz : z.1 ∈ U) :
+  ((A z.1) (LocalAtlas.field A U a z).1) (LocalAtlas.field A U a z).1 = 1
+OnePatch.Physical.Geometry.Contour.LocalAtlas.metric_coordinates {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {U : Set E} {x : E} {A : E → E →L[ℝ] E →L[ℝ] ℝ}
+  [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] (ho : IsOpen U) (hA : SmoothMetric A U) (hx : x ∈ U) (w : E)
+  (hw : ((A x) w) w = 1) :
+  ∃ pole v,
+    let c := LocalAtlas.chart pole;
+    let T := LocalAtlas.transport pole (metricFrame A U);
+    (T.X (x, v)).1 = w ∧
+      AnalyticAt ℝ c.radial ↑(c.θ v) ∧
+        (∀ᶠ (y : E) in nhds x, ContDiffAt ℝ (↑⊤) T.g.σ y) ∧
+          (∀ᶠ (y : E) in nhds x, ContDiffAt ℝ (↑⊤) T.g.Γ y) ∧
+            (T.g.σ x).IsInvertible ∧ ∃ γ, γ 0 = (x, v) ∧ ∀ᶠ (t : ℝ) in nhds 0, HasDerivAt γ (T.X (γ t)) t
+OnePatch.Physical.Geometry.Contour.LocalAtlas.transport_lift {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] (a : OnePatch.Boundary.Vel E)
+  (σ : E → E →L[ℝ] E) (z : E × LocalAtlas.Coordinates E) :
+  (fderiv ℝ (fun y => (y.1, ↑((LocalAtlas.chart a).θ y.2))) z) ((LocalAtlas.transport a σ).X z) =
+    Glancing.geodesicField (leviFrame σ) (z.1, ↑((LocalAtlas.chart a).θ z.2))
+OnePatch.Physical.Geometry.Contour.LocalAtlas.tensor_germ_iff {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] {A : E → E →L[ℝ] E →L[ℝ] ℝ}
+  {U : Set E} {a : OnePatch.Boundary.Vel E} {k : ℕ} {p : E × LocalAtlas.Coordinates E}
+  {u : E × LocalAtlas.Coordinates E → ℝ} (ho : IsOpen U) (hA : SmoothMetric A U) (hp : p.1 ∈ U) :
+  LocalAtlas.TensorGerm A U a k u p ↔ OnePatch.Geometry.Regular ((LocalAtlas.chart a).tensorFields k) u p
+OnePatch.Physical.Geometry.Contour.LocalAtlas.chart_analytic {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [Fact (Module.finrank ℝ E = Module.finrank ℝ E - 1 + 1)] (a : OnePatch.Boundary.Vel E)
+  (v : LocalAtlas.Coordinates E) : AnalyticAt ℝ (LocalAtlas.chart a).radial ↑((LocalAtlas.chart a).θ v)
+OnePatch.Physical.Geometry.Contour.metricFrame_spec {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U : Set E} {A : E → E →L[ℝ] E →L[ℝ] ℝ} (hA : SmoothMetric A U) :
+  ContDiffOn ℝ (↑⊤) (metricFrame A U) U ∧
+    (∀ x ∈ U, (metricFrame A U x).IsInvertible) ∧
+      ∀ x ∈ U, ∀ (v w : E), ((A x) ((metricFrame A U x) v)) ((metricFrame A U x) w) = inner v w
+def OnePatch.RankTwo.leviFrame : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] → [inst_2 : FiniteDimensional ℝ E] → (E → E →L[ℝ] E) → Frame E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] σ =>
+  { σ := σ, Γ := fun x => LinearMap.toContinuousLinearMap (↑LinearMap.toContinuousLinearMap ∘ₗ connectionLinear σ x) }
+OnePatch.RankTwo.leviFrame_metric {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (σ : E → E →L[ℝ] E) (x v w u : E) : inner u ((((leviFrame σ).Γ x) v) w) = -inner w ((((leviFrame σ).Γ x) v) u)
+OnePatch.RankTwo.leviFrame_torsion {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {σ : E → E →L[ℝ] E}
+  [FiniteDimensional ℝ E] (hinv : ∀ (x : E), (σ x).IsInvertible) : TorsionFree (leviFrame σ)
+OnePatch.RankTwo.leviFrame_unique {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {g : Frame E} (hinv : ∀ (x : E), (g.σ x).IsInvertible)
+  (metric : ∀ (x v w u : E), inner u (((g.Γ x) v) w) = -inner w (((g.Γ x) v) u)) (ht : TorsionFree g) :
+  leviFrame g.σ = g
+structure OnePatch.Physical.Geometry.Contour.VelocityChart (E V : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] : Type
+number of parameters: 6
+fields:
+  OnePatch.Physical.Geometry.Contour.VelocityChart.θ : V → OnePatch.Boundary.Vel E
+  OnePatch.Physical.Geometry.Contour.VelocityChart.chart : Topology.IsOpenEmbedding self.θ
+  OnePatch.Physical.Geometry.Contour.VelocityChart.analytic : AnalyticOnNhd ℝ (fun v => ↑(self.θ v)) Set.univ
+constructor:
+  OnePatch.Physical.Geometry.Contour.VelocityChart.mk {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (θ : V → OnePatch.Boundary.Vel E) (chart : Topology.IsOpenEmbedding θ)
+    (analytic : AnalyticOnNhd ℝ (fun v => ↑(θ v)) Set.univ) : VelocityChart E V
+def OnePatch.Physical.Geometry.Contour.VelocityChart.tensorFields : {E V : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : NormedAddCommGroup V] → [inst_3 : NormedSpace ℝ V] → VelocityChart E V → ℕ → Set (E × V → ℝ) :=
+fun {E V} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] c k =>
+  {f | ∃ a, ContDiff ℝ (↑⊤) a ∧ f = fun x => (a x.1) fun x_1 => ↑(c.θ x.2)}
+def OnePatch.Geometry.Regular.{u_1, u_2} : {B : Type u_1} →
+  {V : Type u_2} →
+    [inst : TopologicalSpace B] → [inst : TopologicalSpace V] → Set (B × V → ℝ) → (B × V → ℝ) → B × V → Prop :=
+fun {B} {V} [TopologicalSpace B] [TopologicalSpace V] P w p => ∃ a ∈ P, w =ᶠ[nhds p] a
+structure OnePatch.Physical.Geometry.Contour.FrameTransport {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (c : VelocityChart E V) (w : E × V → ℝ) : Type
+number of parameters: 8
+fields:
+  OnePatch.Physical.Geometry.Contour.FrameTransport.g : Frame E
+  OnePatch.Physical.Geometry.Contour.FrameTransport.f : E → Tensor E
+  OnePatch.Physical.Geometry.Contour.FrameTransport.X : E × V → E × V
+  OnePatch.Physical.Geometry.Contour.FrameTransport.base : ∀ (z : E × V), (self.X z).1 = (self.g.σ z.1) ↑(c.θ z.2)
+  OnePatch.Physical.Geometry.Contour.FrameTransport.turn : ∀ (z : E × V),
+      (fderiv ℝ (fun v => ↑(c.θ v)) z.2) (self.X z).2 = -((self.g.Γ z.1) ↑(c.θ z.2)) ↑(c.θ z.2)
+  OnePatch.Physical.Geometry.Contour.FrameTransport.smooth : Differentiable ℝ w
+  OnePatch.Physical.Geometry.Contour.FrameTransport.equation : ∀ (z : E × V),
+      (fderiv ℝ w z) (self.X z) = OnePatch.Boundary.diag (self.f z.1) ↑(c.θ z.2)
+constructor:
+  OnePatch.Physical.Geometry.Contour.FrameTransport.mk {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {c : VelocityChart E V} {w : E × V → ℝ} (g : Frame E) (f : E → Tensor E)
+    (X : E × V → E × V) (base : ∀ (z : E × V), (X z).1 = (g.σ z.1) ↑(c.θ z.2))
+    (turn : ∀ (z : E × V), (fderiv ℝ (fun v => ↑(c.θ v)) z.2) (X z).2 = -((g.Γ z.1) ↑(c.θ z.2)) ↑(c.θ z.2))
+    (smooth : Differentiable ℝ w)
+    (equation : ∀ (z : E × V), (fderiv ℝ w z) (X z) = OnePatch.Boundary.diag (f z.1) ↑(c.θ z.2)) : FrameTransport c w
+OnePatch.Physical.Geometry.Contour.FrameTransport.theoremA {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {n : ℕ} {c : VelocityChart E (Fin n → ℝ)} {u : E × (Fin n → ℝ) → ℝ} {p : E × (Fin n → ℝ)}
+  {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} (T : FrameTransport c 0) (dim : 2 ≤ Module.finrank ℝ E)
+  (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.σ x) (hΓ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.Γ x)
+  (hi : (T.g.σ p.1).IsInvertible) (hc : AnalyticAt ℝ c.radial ↑(c.θ p.2))
+  (hu :
+    ∀ᶠ (z : E × (Fin n → ℝ)) in nhds p, DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (T.X z) = (f z.1) fun x => ↑(c.θ z.2))
+  (hw : ∀ᶠ (z : E × (Fin n → ℝ)) in nhds p, ContDiffAt ℝ (↑⊤) u z) {γ₀ : ℝ → E × (Fin n → ℝ)} {a : ℝ} (hp : γ₀ a = p)
+  (vel : ∀ᶠ (t : ℝ) in nhds a, HasDerivAt γ₀ (T.X (γ₀ t)) t)
+  (his : ∀ᶠ (t : ℝ) in nhds a, t ≠ a → OnePatch.Geometry.Regular (c.tensorFields k) u (γ₀ t)) : ∃ r, AngularBall u p r
+OnePatch.Physical.Geometry.Contour.FrameTransport.theoremB {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {n : ℕ} {c : VelocityChart E (Fin n → ℝ)} {u : E × (Fin n → ℝ) → ℝ} {p : E × (Fin n → ℝ)}
+  {s : E → ℝ} {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} (T : FrameTransport c 0)
+  (dim : 2 ≤ Module.finrank ℝ E) (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.σ x)
+  (hΓ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.Γ x) (hi : (T.g.σ p.1).IsInvertible)
+  (hc : AnalyticAt ℝ c.radial ↑(c.θ p.2))
+  (hu :
+    ∀ᶠ (z : E × (Fin n → ℝ)) in nhds p, DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (T.X z) = (f z.1) fun x => ↑(c.θ z.2))
+  {r : ℝ} (he : AngularBall u p r)
+  (side :
+    ∀ᶠ (x : E) in nhds p.1, s x < 0 → ∃ v ∈ Metric.ball p.2 r, OnePatch.Geometry.Regular (c.tensorFields k) u (x, v))
+  (hs : ∀ᶠ (y : E) in nhds p.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s p.1 = 0) (hsd : fderiv ℝ s p.1 ≠ 0)
+  (ht : (fderiv ℝ s p.1) (T.X p).1 = 0) : OnePatch.Geometry.Regular (c.tensorFields k) u p
+OnePatch.Physical.Geometry.Contour.FrameTransport.theoremA_scalar {n : ℕ} {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {c : VelocityChart E (Fin n → ℝ)} {u : E × (Fin n → ℝ) → ℝ}
+  {p : E × (Fin n → ℝ)} {f : E → ℝ} (T : FrameTransport c 0) (dim : 2 ≤ Module.finrank ℝ E)
+  (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.σ x) (hΓ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.Γ x)
+  (hi : (T.g.σ p.1).IsInvertible) (hc : AnalyticAt ℝ c.radial ↑(c.θ p.2))
+  (hu : ∀ᶠ (z : E × (Fin n → ℝ)) in nhds p, DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (T.X z) = f z.1)
+  (hw : ∀ᶠ (z : E × (Fin n → ℝ)) in nhds p, ContDiffAt ℝ (↑⊤) u z) {γ₀ : ℝ → E × (Fin n → ℝ)} {a : ℝ} (hp : γ₀ a = p)
+  (vel : ∀ᶠ (t : ℝ) in nhds a, HasDerivAt γ₀ (T.X (γ₀ t)) t)
+  (his : ∀ᶠ (t : ℝ) in nhds a, t ≠ a → ∀ᶠ (z : E × (Fin n → ℝ)) in nhds (γ₀ t), u z = 0) : ∃ r, AngularBall u p r
+OnePatch.Physical.Geometry.Contour.FrameTransport.theoremB_scalar {n : ℕ} {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {c : VelocityChart E (Fin n → ℝ)} {u : E × (Fin n → ℝ) → ℝ}
+  {p : E × (Fin n → ℝ)} {s f : E → ℝ} (T : FrameTransport c 0) (dim : 2 ≤ Module.finrank ℝ E)
+  (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.σ x) (hΓ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.Γ x)
+  (hi : (T.g.σ p.1).IsInvertible) (hc : AnalyticAt ℝ c.radial ↑(c.θ p.2))
+  (hu : ∀ᶠ (z : E × (Fin n → ℝ)) in nhds p, DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (T.X z) = f z.1) {r : ℝ}
+  (he : AngularBall u p r)
+  (side : ∀ᶠ (x : E) in nhds p.1, s x < 0 → ∃ v ∈ Metric.ball p.2 r, ∀ᶠ (z : E × (Fin n → ℝ)) in nhds (x, v), u z = 0)
+  (hs : ∀ᶠ (y : E) in nhds p.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s p.1 = 0) (hsd : fderiv ℝ s p.1 ≠ 0)
+  (ht : (fderiv ℝ s p.1) (T.X p).1 = 0) : ∀ᶠ (z : E × (Fin n → ℝ)) in nhds p, u z = 0
+'OnePatch.Physical.Geometry.Contour.FrameTransport.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePatch.Physical.Geometry.Contour.FrameTransport.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePatch.Physical.Geometry.Contour.FrameTransport.theoremA_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OnePatch.Physical.Geometry.Contour.FrameTransport.theoremB_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def OnePatch.Physical.Geometry.Contour.Mixed : {X : Type} →
+  [inst : NormedAddCommGroup X] → [inst : NormedSpace ℝ X] → {n : ℕ} → (X × (Fin n → ℝ) → ℝ) → X × (Fin n → ℝ) → Prop :=
+fun {X} [NormedAddCommGroup X] [NormedSpace ℝ X] {n} u p =>
+  ∃ W,
+    (∀ᶠ (z : X × (Fin n → ℂ)) in nhds (p.1, realAngles p.2),
+        ContDiffAt ℝ (↑⊤) W z ∧ DifferentiableAt ℂ (fun w => W (z.1, w)) z.2) ∧
+      ∀ᶠ (z : X × (Fin n → ℝ)) in nhds p, W (z.1, realAngles z.2) = ↑(u z)
+OnePatch.Physical.Geometry.Contour.Mixed.change_frame {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {n : ℕ} {c : VelocityChart E (Fin n → ℝ)} {u : E × (Fin n → ℝ) → ℝ} {p : E × (Fin n → ℝ)}
+  {m : ℕ} {d : VelocityChart E (Fin m → ℝ)} {q : E × (Fin m → ℝ)} {L : E → E →L[ℝ] E} (hu : Mixed u p)
+  (hc : AnalyticAt ℝ c.radial ↑(c.θ p.2)) (hL : ∀ᶠ (x : E) in nhds q.1, ContDiffAt ℝ (↑⊤) L x) (hx : q.1 = p.1)
+  (hv : (L q.1) ↑(d.θ q.2) = ↑(c.θ p.2)) : Mixed (fun z => u (z.1, c.radial ((L z.1) ↑(d.θ z.2)))) q
+OnePatch.Physical.Geometry.Contour.Mixed.pull {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] {n m : ℕ} {p : X × (Fin n → ℝ)} {w : Y × (Fin m → ℝ) → ℝ} {a : X → Y}
+  {g : X × (Fin n → ℝ) → Fin m → ℝ} (hw : Mixed w (a p.1, g p)) (ha : ∀ᶠ (x : X) in nhds p.1, ContDiffAt ℝ (↑⊤) a x)
+  (hg : ∀ (i : Fin m), Mixed (fun z => g z i) p) : Mixed (fun z => w (a z.1, g z)) p
+OnePatch.Physical.Geometry.Contour.Mixed.tensor_trace {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {n k : ℕ} {p : E × (Fin n → ℝ)} {c : VelocityChart E (Fin n → ℝ)}
+  {b : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} (hb : ContDiff ℝ (↑⊤) b) : Mixed (c.tensorTrace b) p
+OnePatch.Physical.Geometry.Contour.ContactChart.Adapted.angular_germ {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ} {c : VelocityChart E (Fin n → ℝ)} {u : E × (Fin n → ℝ) → ℝ}
+  {p : E × (Fin n → ℝ)} {s : E → ℝ} {k : ℕ} {Z : Type} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
+  {C : ContactChart Z c.ev p s} {σ : E → E →L[ℝ] E} (h : ContactChart.Adapted c p s σ C)
+  (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) σ x) (hw : JointChart (C.weighted k u)) : Mixed u p
+OnePatch.Physical.Geometry.Contour.FrameTransport.weighted_extension {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ} {c : VelocityChart E (Fin n → ℝ)} {u : E × (Fin n → ℝ) → ℝ}
+  {p : E × (Fin n → ℝ)} {s : E → ℝ} {Z : Type} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
+  {C : ContactChart Z c.ev p s} [FiniteDimensional ℝ Z] (T : FrameTransport c 0)
+  (h : ContactChart.Adapted c p s T.g.σ C) (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.σ x)
+  (hi : (T.g.σ p.1).IsInvertible) (hc : AnalyticAt ℝ c.radial ↑(c.θ p.2)) (hu : Mixed u p) (k : ℕ) :
+  SingleExtension (C.weighted k u)
+OnePatch.Physical.Geometry.Contour.FrameTransport.tensor_contact_of_extension {E V Z : Type} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
+  {c : VelocityChart E V} {u : E × V → ℝ} {p : E × V} {s : E → ℝ} [FiniteDimensional ℝ E] [FiniteDimensional ℝ Z]
+  {k : ℕ} {f : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ} [MeasurableSpace Z] [BorelSpace Z]
+  (μ : MeasureTheory.Measure (OnePatch.Boxes.Coord Z)) [μ.IsAddHaarMeasure] (ν : MeasureTheory.Measure Z)
+  [ν.IsAddHaarMeasure] (m : MeasureTheory.Measure (Site Z)) [m.IsAddHaarMeasure]
+  (dim : Module.finrank ℝ E = 2 + Module.finrank ℝ Z) (T : FrameTransport c 0)
+  (hσ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.σ x) (hΓ : ∀ᶠ (x : E) in nhds p.1, ContDiffAt ℝ (↑⊤) T.g.Γ x)
+  (hi : (T.g.σ p.1).IsInvertible)
+  (hw : ∀ᶠ (z : E × E) in nhds (p.1, ↑(c.θ p.2)), ContDiffAt ℝ (↑⊤) (fun z => ‖z.2‖ ^ k * u (z.1, c.radial z.2)) z)
+  (hu : ∀ᶠ (z : E × V) in nhds p, DifferentiableAt ℝ u z ∧ (fderiv ℝ u z) (T.X z) = (f z.1) fun x => ↑(c.θ z.2))
+  {A : Set V} (ha : IsPreconnected A) (ho : IsOpen A) (hv : p.2 ∈ A)
+  (smooth : ∀ v ∈ A, ∀ᶠ (y : E) in nhds p.1, ContDiffAt ℝ (↑⊤) (fun x => u (x, v)) y)
+  (ang : ∀ᶠ (x : E) in nhds p.1, AnalyticOnNhd ℝ (fun v => u (x, v)) A)
+  (side : ∀ᶠ (x : E) in nhds p.1, s x < 0 → ∃ v ∈ A, OnePatch.Geometry.Regular (c.tensorFields k) u (x, v))
+  (hs : ∀ᶠ (y : E) in nhds p.1, ContDiffAt ℝ (↑⊤) s y) (hs0 : s p.1 = 0) (hsd : fderiv ℝ s p.1 ≠ 0)
+  (ext :
+    ∀ (C : ContactChart Z c.ev p s),
+      ContactChart.Adapted c p s T.g.σ C →
+        T.NormalAt C.χ p.1 →
+          ∀ (b : E → ContinuousMultilinearMap ℝ (fun i => E) ℝ),
+            ContDiff ℝ (↑⊤) b → SingleExtension (C.weighted k (u - c.tensorTrace b)))
+  (ht : (fderiv ℝ s p.1) (T.X p).1 = 0) : OnePatch.Geometry.Regular (c.tensorFields k) u p
+OnePatch.Physical.Geometry.Contour.scalar_zero_of_regular_pair {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] {c : VelocityChart E V} {u : E × V → ℝ} {p : E × V}
+  [FiniteDimensional ℝ E] (dim : 2 ≤ Module.finrank ℝ E) (h : OnePatch.Geometry.Regular (c.tensorFields 1) u p)
+  (hsq : OnePatch.Geometry.Regular (c.tensorFields 0) (fun z => u z ^ 2) p) : ∀ᶠ (z : E × V) in nhds p, u z = 0
